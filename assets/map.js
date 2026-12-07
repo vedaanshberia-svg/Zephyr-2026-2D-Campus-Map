@@ -310,7 +310,13 @@
   window.__ZEPHYR_2D_MAP_CHECK__=Object.freeze({
     routeMode:routeMode,
     routeColour:routeColour,
+    entryNode:settings.entryNode||'gate',
+    registrationNode:settings.registration.node,
+    registrationPoint:settings.registration.pin.slice(),
+    routeStart:route.points[0].slice(),
+    routePoints:route.points.map(point=>point.slice()),
     sequence:settings.sequence.slice(),
+    visitedStops:route.visitedStops.slice(),
     missingLegs:route.missingLegs.slice(),
     routePointCount:route.points.length,
     allStopsConnected:route.missingLegs.length===0
