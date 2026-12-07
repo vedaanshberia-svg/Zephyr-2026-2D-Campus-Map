@@ -10,7 +10,7 @@
     gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],thriftVenue:[782,255],courtW:[532,344],simMid:[690,444],simulationVenue:[690,456],cementBridge:[790,444],liveMusicMid:[875,444],liveMusicVenue:[875,456],cementN:[532,444],cementE:[935,444],
     Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],mimeVenue:[1659,527],
     Aent:[532,290],Ain:[405,290],puppetStage:[405,435],Afront:[405,485],Ayard:[215,290],
-    oldYardCenter:[285,330],puppetAccess:[285,255],puppetVenue:[285,215],foodAccess:[285,405],foodStalls:[285,445],
+    oldYardCenter:[285,330],oldBlockEastDoor:[435,330],puppetAccess:[285,255],puppetVenue:[285,215],foodAccess:[285,405],foodStalls:[285,445],
     newCorner:[674,665],Gent:[654,665],stageVenue:[536.5,700],southCorner:[674,760],s2:[935,760],redDispersalVenue:[1020,760],s1:[1365,760],pitchSE:[1832,760]
   };
 
@@ -19,7 +19,7 @@
     ['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],['artNE','yogaRightNorth'],['pitchNW','pitchW'],
     ['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
     ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artGardenNorth','artGalleryVenue'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],['thriftEnt','courtW'],
-    ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','oldYardCenter'],['oldYardCenter','foodAccess'],['foodAccess','foodStalls'],
+    ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','oldYardCenter'],['oldYardCenter','oldBlockEastDoor'],['oldBlockEastDoor','Aent'],['oldYardCenter','foodAccess'],['foodAccess','foodStalls'],
     ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
     ['newDrop','newCorner'],['newCorner','Gent'],['Gent','stageVenue'],['newCorner','southCorner'],['southCorner','s2'],['s2','redDispersalVenue'],['s2','s1'],['s1','pitchSW'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE'],['pitchE','mimeVenue']
   ];
