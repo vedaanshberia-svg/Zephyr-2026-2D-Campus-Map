@@ -9,25 +9,31 @@ const expected = {
   green: {
     colour: '#16a34a',
     registrationNode: 'yogaRegistration',
-    registrationPoint: [1368, 452],
-    sequence: ['art', 'thrift', 'live', 'simulation', 'food', 'mimePuppet', 'stage', 'gateDispersal'],
-    required: ['artGalleryVenue','thriftVenue','liveMusicVenue','simulationVenue','foodStalls','puppetVenue','mimeVenue','stageVenue','oldBlockCentralGate'],
+    registrationPoint: [1368,452],
+    sequence: ['art','thrift','live','simulation','food','mimePuppet','stage','gateDispersal'],
+    required: ['yogaRightMid','regGardenConnector','yogaRightNorth','bambooRightNorth','artWalk','thriftVenue','liveMusicVenue','simulationVenue','foodStalls','puppetVenue','mimeVenue','stageVenue','oldBlockCentralGate','oldBlockInteriorWalkway'],
+    entryPrefix: ['gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration'],
+    gardenTurn: ['yogaRegistration','regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk'],
     finalPath: ['stageVenue','Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc']
   },
   red: {
     colour: '#dc2626',
     registrationNode: 'regRed',
-    registrationPoint: [560, 542],
-    sequence: ['stage', 'art', 'thrift', 'live', 'simulation', 'food', 'mimePuppet', 'redDispersal'],
-    required: ['artGalleryVenue','thriftVenue','liveMusicVenue','simulationVenue','foodStalls','puppetVenue','mimeVenue','stageVenue','oldBlockCentralGate','yogaRegistration'],
+    registrationPoint: [560,542],
+    sequence: ['stage','art','thrift','live','simulation','food','mimePuppet','redDispersal'],
+    required: ['regRed','stageVenue','yogaRegistration','regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','thriftVenue','liveMusicVenue','simulationVenue','foodStalls','puppetVenue','mimeVenue','oldBlockCentralGate','oldBlockInteriorWalkway'],
+    entryPrefix: ['gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','regRed'],
+    gardenTurn: ['yogaRegistration','regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk'],
     finalPath: ['mimeVenue','pitchE','pitchSE','s2','redDispersalVenue']
   },
   blue: {
     colour: '#2563eb',
     registrationNode: 'newCorner',
-    registrationPoint: [674, 665],
-    sequence: ['live', 'simulation', 'thrift', 'art', 'food', 'mimePuppet', 'stage', 'gateDispersal'],
-    required: ['liveMusicVenue','simulationVenue','thriftVenue','artGalleryVenue','foodStalls','puppetVenue','mimeVenue','stageVenue','oldBlockCentralGate'],
+    registrationPoint: [674,665],
+    sequence: ['live','simulation','thrift','art','food','mimePuppet','stage','gateDispersal'],
+    required: ['liveMusicVenue','simulationVenue','thriftVenue','yogaRightMid','regGardenConnector','artWalk','foodStalls','puppetVenue','mimeVenue','stageVenue','oldBlockCentralGate','oldBlockInteriorWalkway'],
+    entryPrefix: ['gate','fc','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner'],
+    gardenTurn: ['artWalk','artGardenNorth','bambooRightNorth','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration'],
     finalPath: ['stageVenue','Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc']
   }
 };
@@ -43,6 +49,14 @@ function render(route) {
   return { check: window.__ZEPHYR_2D_MAP_CHECK__, svg: mount.innerHTML };
 }
 
+function indexOfSequence(routeNodes, sequence, route) {
+  const start = routeNodes.findIndex((node,index) =>
+    sequence.every((value,offset) => routeNodes[index+offset] === value)
+  );
+  assert.ok(start >= 0, route + ': required ordered sequence missing: ' + sequence.join(' → '));
+  return start;
+}
+
 for (let repeat = 0; repeat < 100; repeat += 1) {
   for (const [route, expectation] of Object.entries(expected)) {
     const { check, svg } = render(route);
@@ -50,7 +64,7 @@ for (let repeat = 0; repeat < 100; repeat += 1) {
     assert.equal(check.routeMode, route);
     assert.equal(check.routeColour, expectation.colour);
     assert.equal(check.entryNode, 'gate');
-    assert.deepEqual(Array.from(check.routeStart), [1925, 542], route + ': route must start at Main Gate');
+    assert.deepEqual(Array.from(check.routeStart), [1925,542], route + ': route must start at Main Gate');
     assert.equal(check.registrationNode, expectation.registrationNode);
     assert.deepEqual(Array.from(check.registrationPoint), expectation.registrationPoint);
     assert.equal(check.allStopsConnected, true, route + ': broken walkway legs: ' + Array.from(check.missingLegs).join(', '));
@@ -59,58 +73,60 @@ for (let repeat = 0; repeat < 100; repeat += 1) {
     assert.deepEqual(Array.from(check.visitedStops), expectation.sequence);
 
     const nodeIds = Array.from(check.routeNodeIds);
-    const points = Array.from(check.routePoints, point => Array.from(point));
     for (const required of expectation.required) {
-      assert.ok(nodeIds.includes(required), route + ': path missed required node ' + required);
+      assert.ok(nodeIds.includes(required), route + ': missing required path node ' + required);
     }
-    for (const forbidden of ['Aent','Ain','oldBlockEastDoor','courtW','Afront']) {
-      assert.ok(!nodeIds.includes(forbidden), route + ': path used the unwanted side gate / unused long-block corridor ' + forbidden);
-    }
-    assert.ok(nodeIds.indexOf('oldBlockCentralGate') >= 0, route + ': central Old Block gate missing');
-    assert.ok(nodeIds.indexOf('oldBlockCentralWalkway') >= 0, route + ': central Old Block walkway missing');
+    indexOfSequence(nodeIds,expectation.entryPrefix,route);
+    indexOfSequence(nodeIds,expectation.gardenTurn,route);
 
-    // Green and Blue turn from the Yoga Registration Desk to the right, then up, then left to Art Walk.
-    // Red follows the same right/up/left sequence after its Stage Show.
-    const yogaIndex = nodeIds.indexOf('yogaRegistration');
-    if (route !== 'blue') {
-      assert.ok(yogaIndex >= 0, route + ': Yoga Registration Desk waypoint missing');
-      assert.equal(nodeIds[yogaIndex + 1], 'yogaRightMid', route + ': should leave the desk toward the right-side path');
-      assert.equal(nodeIds[yogaIndex + 2], 'yogaRightNorth', route + ': should then turn up/north');
-      assert.ok(nodeIds.indexOf('artGalleryVenue') > nodeIds.indexOf('yogaRightNorth'), route + ': Art Gallery must follow the turns');
+    const oldBlockEntries = nodeIds.reduce((out,node,index) => node === 'oldBlockCentralGate' ? [...out,index] : out,[]);
+    assert.equal(oldBlockEntries.length,2,route + ': Old Block route must enter and exit through the central gate exactly once each');
+    assert.ok(oldBlockEntries[0] < nodeIds.indexOf('foodStalls'),route + ': central entry must precede Food Stalls');
+    assert.ok(oldBlockEntries[0] < nodeIds.indexOf('puppetVenue'),route + ': central entry must precede Puppet Show');
+    assert.ok(oldBlockEntries[1] > nodeIds.indexOf('puppetVenue'),route + ': the route must exit through the central gate after Puppet Show');
+
+    for (const forbidden of ['Aent','Ain','Ayard','Afront','oldBlockEastDoor','courtW','oldFrontAve']) {
+      assert.ok(!nodeIds.includes(forbidden),route+': route used blocked secondary entrance node '+forbidden);
     }
 
     const finalIndex = nodeIds.lastIndexOf(expectation.finalPath[0]);
-    assert.ok(finalIndex >= 0, route + ': final activity not found');
-    assert.deepEqual(nodeIds.slice(finalIndex, finalIndex + expectation.finalPath.length), expectation.finalPath,
-      route + ': Stage Show / final activity must go directly to its dispersal corridor');
+    assert.ok(finalIndex >= 0,route+': final activity missing');
+    assert.deepEqual(nodeIds.slice(finalIndex,finalIndex+expectation.finalPath.length),expectation.finalPath,
+      route+': final activity should follow its direct dispersal path');
 
-    // Every displayed route coordinate is a point on the explicit path plan.
-    assert.deepEqual(Array.from(check.routeStart), points[0]);
-    assert.ok(check.routeLength > 0);
-    assert.ok(check.animationDurationSeconds >= 120, route + ': animation should be deliberately slow');
-    assert.ok(check.routeLength / check.animationDurationSeconds <= 42.1, route + ': pointer speed is too high');
+    assert.ok(check.routeLength>0);
+    assert.ok(check.animationDurationSeconds>=120);
+    assert.ok(check.routeLength/check.animationDurationSeconds<=42.1);
 
-    assert.ok(svg.includes('MAIN GATE'), route + ': Main Gate marker missing');
-    assert.ok(svg.includes('Registration Desk'), route + ': Registration Desk label missing');
-    assert.ok(svg.includes('Art Gallery Walk'), route + ': Art Gallery Walk marker missing');
-    assert.ok(svg.includes('Food Stalls'), route + ': Food Stalls marker missing');
-    assert.ok(svg.includes('Puppet Show'), route + ': Puppet Show marker missing');
-    assert.ok(svg.includes('Mime Show'), route + ': Mime Show marker missing');
-    assert.ok(svg.includes('VR Room'), route + ': VR Room marker missing');
-    assert.ok(svg.includes('old-block-central-gate'), route + ': central gate marker missing');
-    assert.ok(svg.includes('id="walkingRoutePath"'), route + ': route path missing');
-    assert.equal((svg.match(/class="flow-arrow"/g) || []).length, 3, route + ': expected three moving arrows');
-    assert.ok(svg.includes('class="moving-route-pointer"'), route + ': moving pointer missing');
-    assert.equal((svg.match(/<animateMotion/g) || []).length, 4, route + ': animated pointer/arrows missing');
-    assert.equal((svg.match(/calcMode="paced"/g) || []).length, 4, route + ': pointer/arrows must move at steady paced speed');
-    assert.ok(svg.includes('class="route-flow"'), route + ': animated route flow missing');
-    assert.ok(!svg.includes('truck-orange') && !svg.includes('truck-blue'), route + ': old food bus graphics remain');
+    assert.ok(svg.includes('MAIN GATE'),route+': Main Gate marker missing');
+    assert.ok(svg.includes('Registration Desk'),route+': Registration Desk label missing');
+    assert.ok(svg.includes('Art Gallery Walk'),route+': Art Gallery Walk marker missing');
+    assert.ok(svg.includes('Food Stalls'),route+': Food Stalls marker missing');
+    assert.ok(svg.includes('Puppet Show'),route+': Puppet Show marker missing');
+    assert.ok(svg.includes('Mime Show'),route+': Mime Show marker missing');
+    assert.ok(svg.includes('VR Room'),route+': VR Room marker missing');
+    assert.ok(svg.includes('old-block-central-gate'),route+': central gate marker missing');
+    assert.ok(svg.includes('CENTRAL MAIN ENTRY'),route+': central gate label missing');
+    assert.ok(svg.includes('secondary-gate-closed'),route+': secondary gate should be visibly blocked');
+    assert.ok(svg.includes('secondary-gate-cross'),route+': secondary gate closure barrier missing');
+    assert.ok(svg.includes('id="walkingRoutePath"'));
+    assert.equal((svg.match(/class="flow-arrow"/g)||[]).length,3);
+    assert.ok(svg.includes('class="moving-route-pointer"'));
+    assert.equal((svg.match(/<animateMotion/g)||[]).length,4);
+    assert.equal((svg.match(/calcMode="paced"/g)||[]).length,4);
+    assert.ok(svg.includes('class="route-flow"'));
+    assert.ok(!svg.includes('side-portico'));
+    assert.ok(!svg.includes('truck-orange')&&!svg.includes('truck-blue'));
   }
 }
 
-assert.match(source, /pinMarkup\('VR Room',480,460/);
-assert.match(css, /animation:route-flow 4\.5s linear infinite/);
-assert.match(source, /Math\.max\(120,Math\.round\(routeLength\/42\)\)/);
-assert.doesNotMatch(source, /navigator\.geolocation|watchPosition|getCurrentPosition|google\.maps|WebGLRenderer|OrbitControls/);
-assert.doesNotMatch(source, /pointerdown|pointermove|wheel|zoomIn|zoomOut|setPointerCapture/);
-console.log('Passed 300 complete route renders (100 per colour), all ordered route legs, central gate/turn checks, and slow animation checks.');
+assert.match(source,/oldBlockCentralGate:\\[405,485\\]/);
+assert.match(source,/pinMarkup\\('VR Room',480,460/);
+assert.match(source,/art:\\{name:'Art Gallery Walk',node:'yogaRightMid',pin:\\[1446,446\\]/);
+assert.match(source,/oldBlockCentralGateMarkup/);
+assert.doesNotMatch(source,/oldBlockEastDoor|\\bAent\\b|\\bAin\\b|\\bAyard\\b|side-portico/);
+assert.match(css,/\\.secondary-gate-closed \\.secondary-gate-cross/);
+assert.match(css,/animation:route-flow 4\\.5s linear infinite/);
+assert.doesNotMatch(source,/navigator\\.geolocation|watchPosition|getCurrentPosition|google\\.maps|WebGLRenderer|OrbitControls/);
+assert.doesNotMatch(source,/pointerdown|pointermove|wheel|zoomIn|zoomOut|setPointerCapture/);
+console.log('Passed 300 route renders: one central Old Block entry/exit, blocked side gate, Red/Green garden turn, exact route order, and 2D static-map checks.');

@@ -128,3 +128,10 @@ button{font:inherit}
 .old-block-central-gate .old-block-gate-frame{fill:#0d1725;stroke:#fbbf24;stroke-width:5;stroke-linejoin:round}
 .old-block-central-gate .old-block-gate-leaf{fill:none;stroke:#f8fafc;stroke-width:3.5;stroke-linecap:round}
 .old-block-central-gate .old-block-gate-label{fill:#fff;font:900 15px 'DM Sans',sans-serif;letter-spacing:.8px;paint-order:stroke;stroke:#0d1725;stroke-width:5px;stroke-linejoin:round}
+
+.secondary-gate-closed .secondary-gate-wall{fill:none;stroke:#e8d4c2;stroke-width:12;stroke-linecap:square}
+.secondary-gate-closed .secondary-gate-cross{fill:none;stroke:#ef4444;stroke-width:5;stroke-linecap:round}
+.secondary-gate-closed .secondary-gate-label{fill:#fecaca;font:900 13px 'DM Sans',sans-serif;letter-spacing:1px;paint-order:stroke;stroke:#111827;stroke-width:4px;stroke-linejoin:round}
+.old-block-central-gate .old-block-gate-frame{fill:#0d1725;stroke:#fbbf24;stroke-width:5;stroke-linejoin:round}
+.old-block-central-gate .old-block-gate-leaf{fill:none;stroke:#f8fafc;stroke-width:3.5;stroke-linecap:round}
+.old-block-central-gate .old-block-gate-label{fill:#fff;font:900 14px 'DM Sans',sans-serif;letter-spacing:.7px;paint-order:stroke;stroke:#0d1725;stroke-width:5px;stroke-linejoin:round}
