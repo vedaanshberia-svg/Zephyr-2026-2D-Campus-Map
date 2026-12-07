@@ -1,6 +1,6 @@
 # Zephyr 2026 — Fixed 2D Campus Maps
 
-A standalone static top-down campus map for the three Zephyr 2026 route colours.
+A standalone top-down campus map with separate Green, Red and Blue routes.
 
 ## URLs
 
@@ -9,27 +9,35 @@ A standalone static top-down campus map for the three Zephyr 2026 route colours.
 - Red map: `/group-b/`
 - Blue map: `/group-c/`
 
-## Route sequence
+## Route behaviour
 
-Every route starts at the Main Gate, visibly reaches that map's Registration Desk, and only then continues through the programme. Timings and durations are intentionally omitted.
+Every map route starts at the Main Gate, reaches its own Registration Desk, and then follows its colour's activity sequence. The route uses an explicit ordered list of campus walkway points so it does not automatically detour through unused side paths.
 
-- **Green:** Main Gate → Registration Desk (Yoga Pavilion location) → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Stalls → Mime & Puppet Show → Stage Show / Auditorium → Main Gate Dispersal.
-- **Red:** Main Gate → Registration Desk (AB 2 Lobby) → Stage Show / Auditorium → Registration Desk (Yoga Pavilion-side right path) → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Stalls → Mime & Puppet Show → South Driveway Dispersal.
-- **Blue:** Main Gate → separate Registration Desk / child handover point on the Stage Show-side access path → Live Music → Simulation Area → Thrift Store → Art Gallery Walk → Food Stalls → Mime & Puppet Show → Stage Show / Auditorium → Main Gate Dispersal.
+- **Green:** Main Gate → Registration Desk (Yoga Pavilion) → take the right-side walkway, turn north, then left into Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Stalls → Puppet Show → Mime Show → Stage Show → directly to Main Gate Dispersal.
+- **Red:** Main Gate → Registration Desk (AB 2 Lobby) → Stage Show → Registration Desk-side Yoga Pavilion walkway → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Stalls → Puppet Show → Mime Show → directly to South Driveway Dispersal.
+- **Blue:** Main Gate → separate Registration Desk / child handover point at the Stage Show-side path → Live Music → Simulation Area → Thrift Store → Art Gallery Walk → Food Stalls → Puppet Show → Mime Show → Stage Show → directly to Main Gate Dispersal.
 
-The combined Mime & Puppet Show route stop visits both physical locations: Puppet Show in the upper-middle part of the Old Academic Block and Mime Show on the Football Field.
+Puppet Show and Mime Show remain one combined activity stop in the itinerary, but the route visits their separate physical venues. The Puppet Show pin is in the upper-middle part of the Old Academic Block; Mime Show is on the Football Field.
 
-## Map behaviour
+## Old Academic Block
 
-- Fixed, flat top-down 2D view with no camera mode, drag, pan or zoom.
-- The route is displayed from the Main Gate through Registration and the full group-specific flow.
-- Small directional arrows and a visible moving pointer travel continuously along the fixed route. They are decorative route indicators only; there is no GPS, geolocation or live position tracking.
-- Food Stalls are shown as stalls in the lower-middle part of the Old Academic Block, not food buses.
-- VR Room is marked at the top-left corner inside the Old Academic Block.
-- Routes use green `#16A34A`, red `#DC2626` and blue `#2563EB`.
-- No Google Maps, Street View, 3D engine, schedule or event timing logic.
-- Static files only; deploy the repository root as the Netlify publish directory.
+The highlighted route enters and exits through the **central Old Academic Block gate**, not the east-side courtyard gate. Food Stalls are in the lower-middle courtyard; Puppet Show is in the upper-middle courtyard. The VR Room pin is at the bottom-right corner inside the Old Academic Block.
 
-## Route diagnostics
+## Pointer and arrows
 
-The browser console exposes `window.__ZEPHYR_2D_MAP_CHECK__` on each map page. It reports the route colour, stop sequence, connected path status and any missing route legs.
+- The pointer and three small arrows travel continuously along the route.
+- Motion is paced by route distance, with a deliberately slower speed and the same speed through gate sections and straight corridors.
+- This is a decorative route pointer, not GPS or live-person tracking.
+- The route is continuously highlighted in Green `#16A34A`, Red `#DC2626` or Blue `#2563EB`.
+- The map remains a fixed, flat 2D image: no 3D, map dragging, panning, or zooming.
+
+## Automated validation
+
+GitHub Actions runs each route 100 times and checks:
+- Main Gate as the first route point.
+- Correct Registration Desk and turn sequence.
+- Central Old Academic Block entry/exit.
+- Exact venue coordinates and route stop order.
+- Stage Show to dispersal as the final direct route segment.
+- Slow paced pointer and moving arrows.
+- No GPS or map manipulation controls.

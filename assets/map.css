@@ -88,7 +88,7 @@ button{font:inherit}
 .gate-pillars{fill:none;stroke:#f59e0b;stroke-width:9}
 .route-halo{fill:none;stroke:#f8fafc;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;opacity:.98}
 .route-line{fill:none;stroke:var(--route);stroke-width:17;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px var(--route-soft))}
-.route-flow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 28;opacity:.92;animation:route-flow 1.25s linear infinite;pointer-events:none}
+.route-flow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 28;opacity:.92;animation:route-flow 4.5s linear infinite;pointer-events:none}
 @keyframes route-flow{to{stroke-dashoffset:-62}}
 .flow-arrow path{fill:#fff;stroke:var(--route);stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #101827aa)}
 .moving-route-pointer .pointer-halo{fill:#fff;stroke:var(--route);stroke-width:5;filter:drop-shadow(0 2px 6px #111827aa)}
@@ -125,3 +125,6 @@ button{font:inherit}
  .map-footer{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.choice{transition:none}}
+.old-block-central-gate .old-block-gate-frame{fill:#0d1725;stroke:#fbbf24;stroke-width:5;stroke-linejoin:round}
+.old-block-central-gate .old-block-gate-leaf{fill:none;stroke:#f8fafc;stroke-width:3.5;stroke-linecap:round}
+.old-block-central-gate .old-block-gate-label{fill:#fff;font:900 15px 'DM Sans',sans-serif;letter-spacing:.8px;paint-order:stroke;stroke:#0d1725;stroke-width:5px;stroke-linejoin:round}
