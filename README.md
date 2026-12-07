@@ -1,37 +1,37 @@
 # Zephyr 2026 — Fixed 2D Campus Maps
 
-A standalone, static, top-down campus map based on the original Map-of-School campus geometry and the original app's **Look From Above** layout.
+A standalone static **top-down version of the original campus layout**, intended to be the whole map website. It is not a new 3D scene or a camera-mode toggle.
 
-This is the overhead plan only. It does not include the 3D view or camera toggle.
-
-## Map URLs
+## URLs
 
 - Landing page: `/`
-- Green route: `/group-a/`
-- Red route: `/group-b/`
-- Blue route: `/group-c/`
+- Green map: `/group-a/`
+- Red map: `/group-b/`
+- Blue map: `/group-c/`
 
-Each map is a separate fixed page. The map itself cannot be dragged, panned, or zoomed.
+## Corrected locations and flows
 
-## Location flow
+Timings and durations are deliberately omitted.
 
-Timings and durations from the supplied timetable are intentionally excluded.
+- **Green:** Registration Desk at the former Yoga Pavilion location → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime & Puppet Show (one combined route stop, with pins at both actual venues) → Stage Show / Auditorium → Main Gate Dispersal.
+- **Red:** Registration Desk at AB 2 Lobby → Stage Show / Auditorium → pass the Registration Desk beside the former Yoga Pavilion → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime & Puppet Show (one combined route stop, with pins at both actual venues) → South Driveway Dispersal.
+- **Blue:** separate Registration Desk / child-handover point on the Stage Show-side access path → Live Music → Simulation Area → Thrift Store → Art Gallery Walk → Food Court → Mime & Puppet Show (one combined route stop, with pins at both actual venues) → Stage Show / Auditorium → Main Gate Dispersal.
 
-- **Green:** Registration Desk (Yoga Pavilion) → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime Show → Puppet Show → Stage Show / Auditorium → Dispersal Area (Main Gate).
-- **Red:** Registration Desk (AB 2 Lobby) → Stage Show / Auditorium → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime Show → Puppet Show → Dispersal Area (South Driveway).
-- **Blue:** Registration Desk (Yoga Pavilion, child handover) → Live Music → Simulation Area → Thrift Store → Art Gallery Walk → Food Court → Mime Show → Puppet Show → Stage Show / Auditorium → Dispersal Area (Main Gate).
+The combined Mime & Puppet Show is represented at two physical locations because the source campus layout places Mime Show at the Football Field and Puppet Show at the Old Academic Block front dais. The route visits both under one combined activity in the flow.
 
-The VR Room is a separate purple pin at the **top-right corner inside the Old Academic Block**. It is not an extra stop in the walking sequence.
+The VR Room pin is in the **top-left corner inside the Old Academic Block**.
 
-## Visual and technical behaviour
+## Visual behaviour
 
-- Flat SVG top-down view; no perspective or 3D rendering.
-- Original campus footprint, building positions, courtyard, walkway graph, Thrift Court, Simulation Plaza, Central Garden, Yoga Pavilion, Stage Show Hall and football field layout.
-- Each route is drawn in its assigned colour: green `#16A34A`, red `#DC2626`, blue `#2563EB`.
-- Small directional arrows show the direction of travel without oversized arrowheads.
-- No GPS, geolocation, moving location pointer, Google Maps, Street View, Three.js, timing logic, event schedules, pan, or zoom controls.
-- No build step or runtime dependency. Deploy the repository root as a static site on Netlify.
+- Fixed flat top-down 2D campus map.
+- Original campus footprint and source-map geometry, building positions, courtyard, walkways, sports court, simulation plaza, garden, Registration Desk, Stage Show Hall and field.
+- Green route: `#16A34A`.
+- Red route: `#DC2626`.
+- Blue route: `#2563EB`.
+- Small directional arrows, not oversized arrowheads.
+- No GPS, geolocation, moving pointer, Google Maps, Street View, 3D engine, schedules, timing logic, map dragging, panning or zooming.
+- Static files only. Deploy the repository root as the Netlify publish directory.
 
 ## Route diagnostics
 
-After opening one of the three map URLs, the browser console exposes `window.__ZEPHYR_2D_MAP_CHECK__`. Check that `allStopsConnected` is `true` and `missingLegs` is empty.
+After opening any map, inspect `window.__ZEPHYR_2D_MAP_CHECK__` in the browser console. It reports the selected route, visited stops and any missing path legs.
