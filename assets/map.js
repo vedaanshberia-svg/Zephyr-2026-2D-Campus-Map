@@ -6,22 +6,22 @@
   const routeColour = routeColours[routeMode] || routeColours.green;
   const nodes = {
     gate:[1925,542],fc:[1865,542],pitchE:[1832,542],pitchNE:[1832,294],pitchN:[1658,294],pitchNW:[1462,294],artNE:[1446,294],pitchSW:[1462,760],pitchW:[1462,542],
-    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
-    gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],courtW:[532,344],simMid:[690,444],cementBridge:[790,444],liveMusicMid:[875,444],cementN:[532,444],cementE:[935,444],
-    Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],
+    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],artGalleryVenue:[1047,446],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
+    gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],thriftVenue:[782,255],courtW:[532,344],simMid:[690,444],simulationVenue:[690,456],cementBridge:[790,444],liveMusicMid:[875,444],liveMusicVenue:[875,456],cementN:[532,444],cementE:[935,444],
+    Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],mimeVenue:[1659,527],
     Aent:[532,290],Ain:[405,290],puppetStage:[405,435],Afront:[405,485],Ayard:[215,290],
     oldYardCenter:[285,330],puppetAccess:[285,255],puppetVenue:[285,215],foodAccess:[285,405],foodStalls:[285,445],
-    newCorner:[674,665],Gent:[654,665],southCorner:[674,760],s2:[935,760],s1:[1365,760],pitchSE:[1832,760]
+    newCorner:[674,665],Gent:[654,665],stageVenue:[536.5,700],southCorner:[674,760],s2:[935,760],redDispersalVenue:[1020,760],s1:[1365,760],pitchSE:[1832,760]
   };
 
   // The same campus walkway graph and one-way pedestrian restrictions as the original map.
   const edges = [
     ['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],['artNE','yogaRightNorth'],['pitchNW','pitchW'],
     ['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
-    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','courtW'],
+    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artGardenNorth','artGalleryVenue'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],['thriftEnt','courtW'],
     ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','oldYardCenter'],['oldYardCenter','foodAccess'],['foodAccess','foodStalls'],
-    ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
-    ['newDrop','newCorner'],['newCorner','Gent'],['newCorner','southCorner'],['southCorner','s2'],['s2','s1'],['s1','pitchSW'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE']
+    ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
+    ['newDrop','newCorner'],['newCorner','Gent'],['Gent','stageVenue'],['newCorner','southCorner'],['southCorner','s2'],['s2','redDispersalVenue'],['s2','s1'],['s1','pitchSW'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE'],['pitchE','mimeVenue']
   ];
   const blocked = new Set(['oldFrontAve->Afront','Afront->puppetStage','puppetStage->Ain','Ain->Aent','pitchSW->s1']);
   const graph = Object.fromEntries(Object.keys(nodes).map(id => [id, []]));
@@ -32,17 +32,17 @@
   });
 
   const places = {
-    art:{name:'Art Gallery Walk',node:'yogaRightMid',pin:[1446,446],label:[1472,418]},
-    thrift:{name:'Thrift Store',node:'thriftEnt',pin:[782,255],label:[806,229]},
-    live:{name:'Live Music',node:'liveMusicMid',pin:[875,456],label:[900,430]},
-    simulation:{name:'Simulation Area',node:'simMid',pin:[690,456],label:[602,430]},
+    art:{name:'Art Gallery Walk',node:'artGalleryVenue',pin:[1047,446],label:[1073,420]},
+    thrift:{name:'Thrift Store',node:'thriftVenue',pin:[782,255],label:[806,229]},
+    live:{name:'Live Music',node:'liveMusicVenue',pin:[875,456],label:[900,430]},
+    simulation:{name:'Simulation Area',node:'simulationVenue',pin:[690,456],label:[602,430]},
     food:{name:'Food Stalls',node:'foodStalls',pin:[285,445],label:[307,470]},
-    mime:{name:'Mime & Puppet Show',sub:'Mime Show',node:'pitchE',pin:[1659,527],label:[1682,500]},
+    mime:{name:'Mime & Puppet Show',sub:'Mime Show',node:'mimeVenue',pin:[1659,527],label:[1682,500]},
     puppet:{name:'Mime & Puppet Show',sub:'Puppet Show',node:'puppetVenue',pin:[285,215],label:[308,205]},
     mimePuppet:{stops:['puppet','mime']},
-    stage:{name:'Stage Show',sub:'Auditorium',node:'Gent',pin:[536.5,700],label:[558,666]},
+    stage:{name:'Stage Show',sub:'Auditorium',node:'stageVenue',pin:[536.5,700],label:[558,666]},
     gateDispersal:{name:'Dispersal Area',node:'fc',pin:[1865,542],label:[1680,584]},
-    redDispersal:{name:'Dispersal Area',node:'s2',pin:[1020,760],label:[1044,784]}
+    redDispersal:{name:'Dispersal Area',node:'redDispersalVenue',pin:[1020,760],label:[1044,784]}
   };
 
   const groups = {
