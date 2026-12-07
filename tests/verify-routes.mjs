@@ -67,7 +67,7 @@ for (let repeat = 0; repeat < 100; repeat += 1) {
       );
     }
 
-    assert.ok(svg.includes('Main Gate'), route + ': Main Gate label missing');
+    assert.ok(svg.includes('MAIN GATE'), route + ': Main Gate label missing');
     assert.ok(svg.includes('Registration Desk'), route + ': Registration Desk label missing');
     assert.ok(svg.includes('Art Gallery Walk'), route + ': Art Gallery Walk marker missing');
     assert.ok(svg.includes('Food Stalls'), route + ': Food Stalls marker missing');
