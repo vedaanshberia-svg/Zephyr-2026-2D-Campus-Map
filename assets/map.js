@@ -20,7 +20,7 @@
     ['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
     ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRegistration'],['yogaRegistration','postFieldSouth'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artGardenNorth','artGalleryVenue'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],['thriftEnt','courtW'],
     ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','oldYardCenter'],['oldYardCenter','oldBlockCentralGate'],['oldBlockCentralGate','oldBlockCentralWalkway'],['oldBlockCentralWalkway','oldRightAve'],['oldYardCenter','oldBlockEastDoor'],['oldBlockEastDoor','Aent'],['oldYardCenter','foodAccess'],['foodAccess','foodStalls'],
-    ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
+    ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simMid','cementBridge'],['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
     ['oldRightAve','newDrop'],['newDrop','newCorner'],['newCorner','Gent'],['Gent','stageVenue'],['newCorner','southCorner'],['southCorner','s2'],['s2','redDispersalVenue'],['s2','pitchSE'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE'],['pitchE','mimeVenue']
   ];
   const blocked = new Set(['oldFrontAve->Afront','Afront->puppetStage','puppetStage->Ain','Ain->Aent','pitchSW->s1']);
@@ -88,10 +88,9 @@
         'gate','fc','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner',
         'newDrop','Cent','cementE','liveMusicMid','liveMusicVenue',
         'liveMusicMid','cementBridge','simulationVenue','simMid',
-        'simulationVenue','simMid','cementBridge','thriftEnt','thriftVenue',
-        'thriftVenue','thriftEnt','thriftEast','gnBCourt','gnB','artWalk','artGardenNorth','artGalleryVenue',
-        'artGalleryVenue','artGardenNorth','artWalk','bambooRightNorth','yogaRightNorth','yogaRightMid','yogaRegistration','postFieldSouth','gsBC','Cent','newDrop','oldRightAve',
-        'oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldYardCenter','foodAccess','foodStalls',
+        'cementBridge','thriftEnt','thriftVenue',
+        'thriftEnt','thriftEast','gnBCourt','gnB','artWalk','artGardenNorth','artGalleryVenue',
+        'artGardenNorth','artWalk','bambooRightNorth','yogaRightNorth','yogaRightMid','yogaRegistration','postFieldSouth','gsBC','Cent','newDrop','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldYardCenter','foodAccess','foodStalls',
         'foodAccess','oldYardCenter','puppetAccess','puppetVenue',
         'puppetAccess','oldYardCenter','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth',
         'pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
