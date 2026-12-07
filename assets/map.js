@@ -149,6 +149,11 @@
         missingLegs.push('Missing route node: '+nodeId+' at position '+index);
         return;
       }
+      if (index > 0) {
+        const previousNodeId = routeNodeIds[index-1];
+        const connected = (graph[previousNodeId] || []).some(edge => edge.to === nodeId);
+        if (!connected) missingLegs.push(previousNodeId+' → '+nodeId);
+      }
       const previous = points[points.length-1];
       if (!previous || Math.hypot(previous[0]-point[0],previous[1]-point[1]) > 0.5) {
         points.push(point.slice());
