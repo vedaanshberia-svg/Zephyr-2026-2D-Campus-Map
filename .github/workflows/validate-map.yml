@@ -25,10 +25,10 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check assets/map.js
 
-      - name: Run 100 repeated route checks per colour
+      - name: Run 100 complete route checks per colour
         run: node tests/verify-routes.mjs
 
-      - name: Verify three fixed map pages
+      - name: Verify the three separate static map pages
         run: |
           test -s index.html
           test -s assets/map.css
@@ -39,15 +39,20 @@ jobs:
           grep -q '../assets/map.css' group-a/index.html
           grep -q '../assets/map.js' group-a/index.html
 
-      - name: Verify animated pointer and route arrows
+      - name: Verify slow pointer and continuously moving arrows
         run: |
           grep -q 'moving-route-pointer' assets/map.js
           grep -q 'animateMotion' assets/map.js
+          grep -q 'calcMode="paced"' assets/map.js
           grep -q 'movingArrow' assets/map.js
           grep -q 'route-flow' assets/map.js
+          grep -q 'animation:route-flow 4.5s linear infinite' assets/map.css
+          grep -q 'oldBlockCentralGate' assets/map.js
+          grep -q 'oldBlockCentralGateMarkup' assets/map.js
+          grep -q "pinMarkup('VR Room',480,460" assets/map.js
           grep -q 'food-stall-kiosks' assets/map.js
           ! grep -Eiq 'food-truck truck-|truck-orange|truck-blue' assets/map.js
 
-      - name: Verify fixed map has no GPS or map movement controls
+      - name: Verify fixed map has no GPS or camera/movement controls
         run: |
           ! grep -Eiq 'navigator\.geolocation|watchPosition|getCurrentPosition|google\.maps|WebGLRenderer|OrbitControls|pointerdown|pointermove|zoomIn|zoomOut|wheel' assets/map.js
