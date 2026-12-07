@@ -1,37 +1,37 @@
-# Zephyr 2026 — Standalone 2D Campus Map
+# Zephyr 2026 — Fixed 2D Campus Maps
 
-A small, static, top-down 2D campus diagram for Netlify or any static hosting provider.
+A standalone, static, top-down campus map based on the original Map-of-School campus geometry and the original app's **Look From Above** layout.
 
-## Local URLs / deployment routes
+This is the overhead plan only. It does not include the 3D view or camera toggle.
+
+## Map URLs
 
 - Landing page: `/`
-- Green map: `/group-a/`
-- Red map: `/group-b/`
-- Blue map: `/group-c/`
+- Green route: `/group-a/`
+- Red route: `/group-b/`
+- Blue route: `/group-c/`
 
-## Location flow used by each coloured path
+Each map is a separate fixed page. The map itself cannot be dragged, panned, or zoomed.
 
-All timings and durations from the timetable are intentionally omitted.
+## Location flow
 
-- Green: Registration Desk (Yoga Pavilion) → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime Show → Puppet Show → Auditorium / Stage Show → Dispersal Area.
-- Red: Registration Desk (AB 2 Lobby) → Auditorium / Stage Show → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime Show → Puppet Show → Dispersal Area.
-- Blue: Registration Desk (Yoga Pavilion, with child handover) → Live Music → Simulation Area → Thrift Store → Art Gallery Walk → Food Court → Mime Show → Puppet Show → Auditorium / Stage Show → Dispersal Area.
+Timings and durations from the supplied timetable are intentionally excluded.
 
-The VR Room is a separately marked location at the top-right corner inside the Old Academic Block. It is a map marker, not a stop in the timetable's exploration flow.
+- **Green:** Registration Desk (Yoga Pavilion) → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime Show → Puppet Show → Stage Show / Auditorium → Dispersal Area (Main Gate).
+- **Red:** Registration Desk (AB 2 Lobby) → Stage Show / Auditorium → Art Gallery Walk → Thrift Store → Live Music → Simulation Area → Food Court → Mime Show → Puppet Show → Dispersal Area (South Driveway).
+- **Blue:** Registration Desk (Yoga Pavilion, child handover) → Live Music → Simulation Area → Thrift Store → Art Gallery Walk → Food Court → Mime Show → Puppet Show → Stage Show / Auditorium → Dispersal Area (Main Gate).
 
-## Features
+The VR Room is a separate purple pin at the **top-right corner inside the Old Academic Block**. It is not an extra stop in the walking sequence.
 
-- Fixed, top-down 2D campus diagram only.
-- Separate colour-coded walking route for each page: green `#16A34A`, red `#DC2626`, blue `#2563EB`.
-- Full location pins, including the corrected VR Room marker.
-- Mouse, touch and wheel zoom/pan controls.
-- No GPS, browser geolocation, personal location pointer, Google Maps, Street View, 3D engine, API keys, schedules, clock times, or countdowns.
-- No app build system or runtime dependencies. It can be deployed as a static folder.
+## Visual and technical behaviour
 
-## Netlify
+- Flat SVG top-down view; no perspective or 3D rendering.
+- Original campus footprint, building positions, courtyard, walkway graph, Thrift Court, Simulation Plaza, Central Garden, Yoga Pavilion, Stage Show Hall and football field layout.
+- Each route is drawn in its assigned colour: green `#16A34A`, red `#DC2626`, blue `#2563EB`.
+- Small directional arrows show the direction of travel without oversized arrowheads.
+- No GPS, geolocation, moving location pointer, Google Maps, Street View, Three.js, timing logic, event schedules, pan, or zoom controls.
+- No build step or runtime dependency. Deploy the repository root as a static site on Netlify.
 
-Deploy the contents of this repository as the site publish directory. The root `index.html` is the landing page; the three nested folders each contain their own `index.html` for direct links.
+## Route diagnostics
 
-## Route verification
-
-Open each of the three map pages and check `window.__ZEPHYR_2D_MAP_CHECK__` in the browser console. `missingLegs` should be an empty array, the sequence lists the stops in that page's order, and `routeColour` should match the URL's colour.
+After opening one of the three map URLs, the browser console exposes `window.__ZEPHYR_2D_MAP_CHECK__`. Check that `allStopsConnected` is `true` and `missingLegs` is empty.
