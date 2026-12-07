@@ -6,7 +6,7 @@
   const routeColour = routeColours[routeMode] || routeColours.green;
   const nodes = {
     gate:[1925,542],fc:[1865,542],pitchE:[1832,542],pitchNE:[1832,294],pitchN:[1658,294],pitchNW:[1462,294],artNE:[1446,294],pitchSW:[1462,760],pitchW:[1462,542],
-    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],artGalleryVenue:[1047,446],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
+    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRegistration:[1368,452],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],artGalleryVenue:[1047,446],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
     gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],thriftVenue:[782,255],courtW:[532,344],simMid:[690,444],simulationVenue:[690,456],cementBridge:[790,444],liveMusicMid:[875,444],liveMusicVenue:[875,456],cementN:[532,444],cementE:[935,444],
     Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],mimeVenue:[1659,527],
     Aent:[532,290],Ain:[405,290],puppetStage:[405,435],Afront:[405,485],Ayard:[215,290],
@@ -18,7 +18,7 @@
   const edges = [
     ['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],['artNE','yogaRightNorth'],['pitchNW','pitchW'],
     ['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
-    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artGardenNorth','artGalleryVenue'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],['thriftEnt','courtW'],
+    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRegistration'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artGardenNorth','artGalleryVenue'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],['thriftEnt','courtW'],
     ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','oldYardCenter'],['oldYardCenter','oldBlockEastDoor'],['oldBlockEastDoor','Aent'],['oldYardCenter','foodAccess'],['foodAccess','foodStalls'],
     ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
     ['newDrop','newCorner'],['newCorner','Gent'],['Gent','stageVenue'],['newCorner','southCorner'],['southCorner','s2'],['s2','redDispersalVenue'],['s2','s1'],['s1','pitchSW'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE'],['pitchE','mimeVenue']
@@ -54,7 +54,7 @@
     red:{
       entryNode:'gate',
       registration:{node:'regRed',pin:[560,542],label:[582,574],name:'Registration Desk',sub:'AB 2 Lobby'},
-      waypointsBefore:{art:['yogaRightSouth']},
+      waypointsBefore:{art:['yogaRightSouth','yogaRightMid','yogaRegistration']},
       sequence:['stage','art','thrift','live','simulation','food','mimePuppet','redDispersal']
     },
     blue:{

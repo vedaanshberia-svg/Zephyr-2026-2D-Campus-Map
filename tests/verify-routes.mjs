@@ -17,7 +17,7 @@ const expected = {
     registrationNode: 'regRed',
     registrationPoint: [560, 542],
     sequence: ['stage', 'art', 'thrift', 'live', 'simulation', 'food', 'mimePuppet', 'redDispersal'],
-    requiredPoints: [[1446,542], [1047,446], [782,255], [875,456], [690,456], [285,445], [285,215], [1659,527], [536.5,700], [1020,760]]
+    requiredPoints: [[1446,542], [1368,452], [1047,446], [782,255], [875,456], [690,456], [285,445], [285,215], [1659,527], [536.5,700], [1020,760]]
   },
   blue: {
     colour: '#2563eb',
