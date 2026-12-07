@@ -25,6 +25,9 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check assets/map.js
 
+      - name: Run 100 repeated route checks per colour
+        run: node tests/verify-routes.mjs
+
       - name: Verify three fixed map pages
         run: |
           test -s index.html
@@ -36,6 +39,15 @@ jobs:
           grep -q '../assets/map.css' group-a/index.html
           grep -q '../assets/map.js' group-a/index.html
 
-      - name: Verify map has no tracking or map movement controls
+      - name: Verify animated pointer and route arrows
+        run: |
+          grep -q 'moving-route-pointer' assets/map.js
+          grep -q 'animateMotion' assets/map.js
+          grep -q 'movingArrow' assets/map.js
+          grep -q 'route-flow' assets/map.js
+          grep -q 'food-stall-kiosks' assets/map.js
+          ! grep -Eiq 'food-truck truck-|truck-orange|truck-blue' assets/map.js
+
+      - name: Verify fixed map has no GPS or map movement controls
         run: |
           ! grep -Eiq 'navigator\.geolocation|watchPosition|getCurrentPosition|google\.maps|WebGLRenderer|OrbitControls|pointerdown|pointermove|zoomIn|zoomOut|wheel' assets/map.js
