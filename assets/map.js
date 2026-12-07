@@ -6,24 +6,36 @@
   const routeColour = routeColours[routeMode] || routeColours.green;
   const nodes = {
     gate:[1925,542],fc:[1865,542],pitchE:[1832,542],pitchNE:[1832,294],pitchN:[1658,294],pitchNW:[1462,294],artNE:[1446,294],pitchSW:[1462,760],pitchW:[1462,542],
-    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRegistration:[1368,452],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],artGalleryVenue:[1047,446],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
-    gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],thriftVenue:[782,255],courtW:[532,344],simMid:[690,444],simulationVenue:[690,456],cementBridge:[790,444],liveMusicMid:[875,444],liveMusicVenue:[875,456],cementN:[532,444],cementE:[935,444],
-    Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],mimeVenue:[1659,527],
-    Aent:[532,290],Ain:[405,290],puppetStage:[405,435],Afront:[405,485],Ayard:[215,290],
-    oldYardCenter:[285,330],oldBlockCentralGate:[285,485],oldBlockCentralWalkway:[285,542],oldBlockEastDoor:[435,330],puppetAccess:[285,255],puppetVenue:[285,215],foodAccess:[285,405],foodStalls:[285,445],
+    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],regGardenConnector:[1408,446],yogaRegistration:[1368,452],yogaRightNorth:[1446,362],
+    artWalk:[1047,362],artGardenNorth:[1047,378],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
+    gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],thriftVenue:[782,255],
+    simMid:[690,444],simulationVenue:[690,456],cementBridge:[790,444],liveMusicMid:[875,444],liveMusicVenue:[875,456],cementN:[532,444],cementE:[935,444],
+    Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],mimeVenue:[1659,527],
+    oldYardCenter:[285,330],oldBlockCentralGate:[405,485],oldBlockCentralWalkway:[405,542],oldBlockInteriorWalkway:[405,445],oldBlockCourtyardSouth:[345,405],
+    puppetAccess:[285,255],puppetVenue:[285,215],foodAccess:[285,405],foodStalls:[285,445],
     newCorner:[674,665],Gent:[654,665],stageVenue:[536.5,700],southCorner:[674,760],s2:[935,760],redDispersalVenue:[1020,760],s1:[1365,760],pitchSE:[1832,760]
   };
 
   // The same campus walkway graph and one-way pedestrian restrictions as the original map.
   const edges = [
-    ['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],['artNE','yogaRightNorth'],['pitchNW','pitchW'],
-    ['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
-    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRegistration'],['yogaRegistration','postFieldSouth'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artGardenNorth','artGalleryVenue'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],['thriftEnt','courtW'],
-    ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','oldYardCenter'],['oldYardCenter','oldBlockCentralGate'],['oldBlockCentralGate','oldBlockCentralWalkway'],['oldBlockCentralWalkway','oldRightAve'],['oldYardCenter','oldBlockEastDoor'],['oldBlockEastDoor','Aent'],['oldYardCenter','foodAccess'],['foodAccess','foodStalls'],
-    ['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simMid','cementBridge'],['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
-    ['oldRightAve','newDrop'],['newDrop','newCorner'],['newCorner','Gent'],['Gent','stageVenue'],['newCorner','southCorner'],['southCorner','s2'],['s2','redDispersalVenue'],['s2','pitchSE'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE'],['pitchE','mimeVenue']
+    ['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],
+    ['artNE','yogaRightNorth'],['pitchNW','pitchW'],['pitchW','yogaRightSouth'],
+    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','regGardenConnector'],['regGardenConnector','yogaRegistration'],
+    ['yogaRightMid','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],
+    ['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artWalk','gnB'],
+    ['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','thriftVenue'],
+    ['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],
+    ['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],
+    ['oldRightAve','oldBlockCentralWalkway'],['oldBlockCentralWalkway','oldBlockCentralGate'],['oldBlockCentralGate','oldBlockInteriorWalkway'],
+    ['oldBlockInteriorWalkway','oldBlockCourtyardSouth'],['oldBlockCourtyardSouth','foodAccess'],['foodAccess','foodStalls'],
+    ['oldBlockCourtyardSouth','oldYardCenter'],['oldYardCenter','puppetAccess'],['puppetAccess','puppetVenue'],
+    ['cementN','oldRightAve'],['cementN','simMid'],['simMid','simulationVenue'],['simMid','cementBridge'],
+    ['simulationVenue','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','liveMusicVenue'],['liveMusicMid','cementE'],['cementE','Cent'],
+    ['newDrop','newCorner'],['newCorner','Gent'],['Gent','stageVenue'],['newCorner','southCorner'],['southCorner','s2'],
+    ['s2','redDispersalVenue'],['s2','pitchSE'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE'],['pitchE','mimeVenue']
   ];
-  const blocked = new Set(['oldFrontAve->Afront','Afront->puppetStage','puppetStage->Ain','Ain->Aent','pitchSW->s1']);
+  // A closed secondary entrance is not part of the pedestrian graph.
+  const blocked = new Set(['pitchSW->s1']);
   const graph = Object.fromEntries(Object.keys(nodes).map(id => [id, []]));
   edges.forEach(([a,b]) => {
     const weight = Math.hypot(nodes[a][0]-nodes[b][0], nodes[a][1]-nodes[b][1]);
@@ -32,7 +44,7 @@
   });
 
   const places = {
-    art:{name:'Art Gallery Walk',node:'artGalleryVenue',pin:[1047,446],label:[1073,420]},
+    art:{name:'Art Gallery Walk',node:'yogaRightMid',pin:[1446,446],label:[1472,418]},
     thrift:{name:'Thrift Store',node:'thriftVenue',pin:[782,255],label:[806,229]},
     live:{name:'Live Music',node:'liveMusicVenue',pin:[875,456],label:[900,430]},
     simulation:{name:'Simulation Area',node:'simulationVenue',pin:[690,456],label:[602,430]},
@@ -51,16 +63,17 @@
       registration:{node:'yogaRegistration',pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:''},
       sequence:['art','thrift','live','simulation','food','mimePuppet','stage','gateDispersal'],
       routePlan:[
-        'gate','fc','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','yogaRegistration',
-        'yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth','artGalleryVenue',
+        'gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration',
+        'regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth',
         'artGardenNorth','artWalk','gnB','gnBCourt','thriftEast','thriftEnt','thriftVenue',
-        'thriftEnt','thriftEast','liveMusicMid','liveMusicVenue',
-        'liveMusicMid','cementBridge','simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldYardCenter','foodAccess','foodStalls',
-        'foodAccess','oldYardCenter','puppetAccess','puppetVenue',
-        'puppetAccess','oldYardCenter','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth',
-        'pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
-        'pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner','Gent','stageVenue',
-        'Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc'
+        'thriftVenue','thriftEnt','thriftEast','liveMusicMid','liveMusicVenue',
+        'liveMusicVenue','liveMusicMid','cementBridge','simMid','simulationVenue',
+        'simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','foodAccess','foodStalls',
+        'foodStalls','foodAccess','oldBlockCourtyardSouth','oldYardCenter','puppetAccess','puppetVenue',
+        'puppetVenue','puppetAccess','oldYardCenter','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve',
+        'newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
+        'mimeVenue','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner','Gent','stageVenue',
+        'stageVenue','Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc'
       ]
     },
     red:{
@@ -68,16 +81,18 @@
       registration:{node:'regRed',pin:[560,542],label:[582,574],name:'Registration Desk',sub:'AB 2 Lobby'},
       sequence:['stage','art','thrift','live','simulation','food','mimePuppet','redDispersal'],
       routePlan:[
-        'gate','fc','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','regRed',
-        'newDrop','newCorner','Gent','stageVenue',
-        'Gent','newCorner','newDrop','Cent','gsBC','postFieldSouth','yogaRegistration','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth','artGalleryVenue',
+        'gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','regRed',
+        'regRed','newDrop','newCorner','Gent','stageVenue',
+        'stageVenue','Gent','newCorner','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','yogaRightMid','regGardenConnector','yogaRegistration',
+        'regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth',
         'artGardenNorth','artWalk','gnB','gnBCourt','thriftEast','thriftEnt','thriftVenue',
-        'thriftEnt','thriftEast','liveMusicMid','liveMusicVenue',
-        'liveMusicMid','cementBridge','simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldYardCenter','foodAccess','foodStalls',
-        'foodAccess','oldYardCenter','puppetAccess','puppetVenue',
-        'puppetAccess','oldYardCenter','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth',
-        'pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
-        'pitchE','pitchSE','s2','redDispersalVenue'
+        'thriftVenue','thriftEnt','thriftEast','liveMusicMid','liveMusicVenue',
+        'liveMusicVenue','liveMusicMid','cementBridge','simMid','simulationVenue',
+        'simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','foodAccess','foodStalls',
+        'foodStalls','foodAccess','oldBlockCourtyardSouth','oldYardCenter','puppetAccess','puppetVenue',
+        'puppetVenue','puppetAccess','oldYardCenter','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve',
+        'newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
+        'mimeVenue','pitchE','pitchSE','s2','redDispersalVenue'
       ]
     },
     blue:{
@@ -87,15 +102,18 @@
       routePlan:[
         'gate','fc','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner',
         'newDrop','Cent','cementE','liveMusicMid','liveMusicVenue',
-        'liveMusicMid','cementBridge','simulationVenue','simMid',
-        'cementBridge','thriftEnt','thriftVenue',
-        'thriftEnt','thriftEast','gnBCourt','gnB','artWalk','artGardenNorth','artGalleryVenue',
-        'artGardenNorth','artWalk','bambooRightNorth','yogaRightNorth','yogaRightMid','yogaRegistration','postFieldSouth','gsBC','Cent','newDrop','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldYardCenter','foodAccess','foodStalls',
-        'foodAccess','oldYardCenter','puppetAccess','puppetVenue',
-        'puppetAccess','oldYardCenter','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth',
-        'pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
-        'pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner','Gent','stageVenue',
-        'Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc'
+        'liveMusicVenue','liveMusicMid','cementBridge','simMid','simulationVenue',
+        'simulationVenue','simMid','cementBridge','thriftEnt','thriftVenue',
+        'thriftVenue','thriftEnt','thriftEast','gnBCourt','gnB','artWalk','artGardenNorth','bambooRightNorth','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration',
+        'yogaRegistration','regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk',
+        'artWalk','gnB','gnBCourt','thriftEast',
+        'thriftEnt','cementBridge','simulationVenue',
+        'simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','foodAccess','foodStalls',
+        'foodStalls','foodAccess','oldBlockCourtyardSouth','oldYardCenter','puppetAccess','puppetVenue',
+        'puppetVenue','puppetAccess','oldYardCenter','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve',
+        'newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
+        'mimeVenue','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner','Gent','stageVenue',
+        'stageVenue','Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc'
       ]
     }
   };
@@ -198,8 +216,8 @@
 
   // Walkway widths follow the original campus graph: 3.4m court lanes,
   // 5.4m Old Block east corridor, 6.2m football-field edge, 10.2m main paths.
-  const rightCorridor = new Set(['courtW','Aent','cementN','oldRightAve']);
-  const courtEdge = new Set(['gnB','gnBCourt','thriftEast','thriftEnt','courtW']);
+  const rightCorridor = new Set(['cementN','oldRightAve','oldBlockCentralWalkway']);
+  const courtEdge = new Set(['gnB','gnBCourt','thriftEast','thriftEnt']);
   const pitchEdge = new Set(['pitchE','pitchNE','pitchN','pitchNW','pitchW','pitchSW','artNE','s1']);
   const walkwayMarkup = edges.map(([a,b]) => {
     const p=nodes[a],q=nodes[b],len=Math.hypot(q[0]-p[0],q[1]-p[1]);
@@ -226,7 +244,7 @@
     : '';
   // VR Room is at the bottom-right corner inside the Old Academic Block.
   const vrPin=pinMarkup('VR Room',480,460,[310,478],'',false,true);
-  const oldBlockCentralGateMarkup='<g class="old-block-central-gate"><path d="M260 485V466H310V485" class="old-block-gate-frame"/><path d="M269 485V471M301 485V471" class="old-block-gate-leaf"/><text x="318" y="500" class="old-block-gate-label">ENTRY / EXIT</text></g>';
+  const oldBlockCentralGateMarkup='<g class="old-block-central-gate"><path d="M378 485V461H432V485" class="old-block-gate-frame"/><path d="M389 485V467M421 485V467" class="old-block-gate-leaf"/><text x="337" y="512" class="old-block-gate-label">CENTRAL MAIN ENTRY</text></g>';
 
   const svg = [
   '<svg id="campusMap" class="map-canvas" viewBox="0 0 1980 900" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Fixed top-down 2D campus map with animated route arrows and pointer">',
@@ -283,7 +301,7 @@
     '<g class="courtyard-columns"><circle cx="138" cy="258" r="5"/><circle cx="285" cy="258" r="5"/><circle cx="432" cy="258" r="5"/><circle cx="138" cy="402" r="5"/><circle cx="285" cy="402" r="5"/><circle cx="432" cy="402" r="5"/></g>',
     '<g class="food-stall-kiosks"><g class="food-stall" transform="translate(225 447)"><path class="stall-awning" d="M-17 -12H17L13 -2H-13Z"/><path class="stall-counter" d="M-14 -2H14V13H-14Z"/><path class="stall-front" d="M-8 2V12M0 2V12M8 2V12"/></g><g class="food-stall" transform="translate(285 447)"><path class="stall-awning" d="M-17 -12H17L13 -2H-13Z"/><path class="stall-counter" d="M-14 -2H14V13H-14Z"/><path class="stall-front" d="M-8 2V12M0 2V12M8 2V12"/></g><g class="food-stall" transform="translate(345 447)"><path class="stall-awning" d="M-17 -12H17L13 -2H-13Z"/><path class="stall-counter" d="M-14 -2H14V13H-14Z"/><path class="stall-front" d="M-8 2V12M0 2V12M8 2V12"/></g></g>',
     '<rect class="puppet-platform" x="258" y="198" width="54" height="30" rx="3"/><path class="puppet-stage-line" d="M264 207H306M264 221H306"/>',
-    '<rect class="side-portico" x="522" y="267" width="25" height="46" rx="2"/>',
+    '<g class="secondary-gate-closed"><path class="secondary-gate-wall" d="M515 307V353"/><path class="secondary-gate-cross" d="M507 313L523 347M523 313L507 347"/><text class="secondary-gate-label" x="531" y="338">CLOSED</text></g>',
   '</g>',
 
   // Academic wings and stage-show hall.
