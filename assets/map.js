@@ -104,20 +104,25 @@
     const missingLegs = [];
     const visitedStops = [];
     let current = entryNode;
+    function addPoint(point) {
+      const last = points[points.length-1];
+      if (!last || Math.hypot(last[0]-point[0],last[1]-point[1]) > 0.5) points.push(point.slice());
+    }
     function appendLeg(destination, stopLabel) {
       const leg = shortestPath(current, destination);
       if (!leg) {
         missingLegs.push(current+' → '+destination+(stopLabel?' ('+stopLabel+')':''));
         return false;
       }
-      leg.slice(1).forEach(nodeId => points.push(nodes[nodeId].slice()));
+      leg.slice(1).forEach(nodeId => addPoint(nodes[nodeId]));
       current = destination;
       return true;
     }
 
-    // The line visibly reaches the selected Registration Desk before any activity route begins.
+    // The route visibly reaches the selected Registration Desk before any activity route begins.
     if (appendLeg(settings.registration.node, 'Registration Desk')) {
-      points.push(settings.registration.pin.slice());
+      addPoint(settings.registration.pin);
+      addPoint(nodes[settings.registration.node]);
     }
 
     settings.sequence.forEach(id => {
@@ -134,11 +139,15 @@
           if (!groupOkay) return;
           const venue = places[stopId];
           groupOkay = appendLeg(venue.node, venue.name);
-          if (groupOkay) points.push(venue.pin.slice());
+          if (groupOkay) {
+            addPoint(venue.pin);
+            addPoint(nodes[venue.node]);
+          }
         });
         if (groupOkay) visitedStops.push(id);
       } else if (appendLeg(place.node, place.name)) {
-        points.push(place.pin.slice());
+        addPoint(place.pin);
+        addPoint(nodes[place.node]);
         visitedStops.push(id);
       }
     });
