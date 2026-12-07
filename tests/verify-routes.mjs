@@ -120,13 +120,20 @@ for (let repeat = 0; repeat < 100; repeat += 1) {
   }
 }
 
-assert.match(source,/oldBlockCentralGate:\\[405,485\\]/);
-assert.match(source,/pinMarkup\\('VR Room',480,460/);
-assert.match(source,/art:\\{name:'Art Gallery Walk',node:'yogaRightMid',pin:\\[1446,446\\]/);
-assert.match(source,/oldBlockCentralGateMarkup/);
-assert.doesNotMatch(source,/oldBlockEastDoor|\\bAent\\b|\\bAin\\b|\\bAyard\\b|side-portico/);
-assert.match(css,/\\.secondary-gate-closed \\.secondary-gate-cross/);
-assert.match(css,/animation:route-flow 4\\.5s linear infinite/);
-assert.doesNotMatch(source,/navigator\\.geolocation|watchPosition|getCurrentPosition|google\\.maps|WebGLRenderer|OrbitControls/);
-assert.doesNotMatch(source,/pointerdown|pointermove|wheel|zoomIn|zoomOut|setPointerCapture/);
+assert.ok(source.includes("oldBlockCentralGate:[405,485]"));
+assert.ok(source.includes("pinMarkup('VR Room',480,460"));
+assert.ok(source.includes("art:{name:'Art Gallery Walk',node:'yogaRightMid',pin:[1446,446]"));
+assert.ok(source.includes("oldBlockCentralGateMarkup"));
+assert.ok(!source.includes("oldBlockEastDoor"));
+assert.ok(!source.includes("'Aent'"));
+assert.ok(!source.includes("'Ain'"));
+assert.ok(!source.includes("'Ayard'"));
+assert.ok(!source.includes("side-portico"));
+assert.ok(css.includes(".secondary-gate-closed .secondary-gate-cross"));
+assert.ok(css.includes("animation:route-flow 4.5s linear infinite"));
+for (const forbidden of [
+  "navigator.geolocation","watchPosition","getCurrentPosition","google.maps",
+  "WebGLRenderer","OrbitControls","pointerdown","pointermove","wheel",
+  "zoomIn","zoomOut","setPointerCapture"
+]) assert.ok(!source.includes(forbidden),"Forbidden map feature found: "+forbidden);
 console.log('Passed 300 route renders: one central Old Block entry/exit, blocked side gate, Red/Green garden turn, exact route order, and 2D static-map checks.');
