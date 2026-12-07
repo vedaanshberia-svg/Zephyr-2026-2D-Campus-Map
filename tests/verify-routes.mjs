@@ -33,7 +33,7 @@ const expected = {
     sequence: ['live','simulation','thrift','art','food','mimePuppet','stage','gateDispersal'],
     required: ['liveMusicVenue','simulationVenue','thriftVenue','yogaRightMid','regGardenConnector','artWalk','foodStalls','puppetVenue','mimeVenue','stageVenue','oldBlockCentralGate','oldBlockInteriorWalkway'],
     entryPrefix: ['gate','fc','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner'],
-    gardenTurn: ['artWalk','artGardenNorth','bambooRightNorth','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration'],
+    gardenTurn: ['artWalk','artGardenNorth','artWalk','bambooRightNorth','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration'],
     finalPath: ['stageVenue','Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc']
   }
 };
