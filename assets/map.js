@@ -34,8 +34,9 @@
     live:{name:'Live Music',node:'liveMusicMid',pin:[875,456],label:[900,430]},
     simulation:{name:'Simulation Area',node:'simMid',pin:[690,456],label:[602,430]},
     food:{name:'Food Court',node:'Ain',pin:[380,290],label:[245,263]},
-    mime:{name:'Mime Show',node:'pitchE',pin:[1659,527],label:[1682,500]},
-    puppet:{name:'Puppet Show',node:'puppetStage',pin:[405,435],label:[430,408]},
+    mime:{name:'Mime & Puppet Show',sub:'Mime Show',node:'pitchE',pin:[1659,527],label:[1682,500]},
+    puppet:{name:'Mime & Puppet Show',sub:'Puppet Show',node:'puppetStage',pin:[405,435],label:[430,408]},
+    mimePuppet:{stops:['mime','puppet']},
     stage:{name:'Stage Show',sub:'Auditorium',node:'Gent',pin:[536.5,700],label:[558,666]},
     gateDispersal:{name:'Dispersal Area',node:'fc',pin:[1865,542],label:[1680,584]},
     redDispersal:{name:'Dispersal Area',node:'s2',pin:[1020,760],label:[1044,784]}
@@ -45,17 +46,18 @@
     green:{
       startNode:'postFieldSouth',
       registration:{pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:''},
-      sequence:['art','thrift','live','simulation','food','mime','puppet','stage','gateDispersal']
+      sequence:['art','thrift','live','simulation','food','mimePuppet','stage','gateDispersal']
     },
     red:{
       startNode:'regRed',
       registration:{pin:[560,542],label:[582,574],name:'Registration Desk',sub:'AB 2 Lobby'},
-      sequence:['stage','art','thrift','live','simulation','food','mime','puppet','redDispersal']
+      waypointsBefore:{art:['yogaRightSouth']},
+      sequence:['stage','art','thrift','live','simulation','food','mimePuppet','redDispersal']
     },
     blue:{
-      startNode:'postFieldSouth',
-      registration:{pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:'Child handover'},
-      sequence:['live','simulation','thrift','art','food','mime','puppet','stage','gateDispersal']
+      startNode:'newCorner',
+      registration:{pin:[674,665],label:[698,640],name:'Registration Desk',sub:'Child handover'},
+      sequence:['live','simulation','thrift','art','food','mimePuppet','stage','gateDispersal']
     }
   };
   const settings = groups[routeMode] || groups.green;
@@ -98,16 +100,35 @@
     const missingLegs = [];
     const visitedStops = [];
     let current = settings.startNode;
-    settings.sequence.forEach(id => {
-      const place = places[id];
-      const leg = shortestPath(current,place.node);
+    function appendLeg(destination, stopLabel) {
+      const leg = shortestPath(current, destination);
       if (!leg) {
-        missingLegs.push(current+' → '+place.node);
-        return;
+        missingLegs.push(current+' → '+destination+(stopLabel?' ('+stopLabel+')':''));
+        return false;
       }
       leg.slice(1).forEach(nodeId => points.push(nodes[nodeId].slice()));
-      visitedStops.push(id);
-      current = place.node;
+      current = destination;
+      return true;
+    }
+    settings.sequence.forEach(id => {
+      const waypoints = (settings.waypointsBefore && settings.waypointsBefore[id]) || [];
+      let waypointsOkay = true;
+      waypoints.forEach(nodeId => {
+        if (waypointsOkay) waypointsOkay = appendLeg(nodeId, 'required walkway');
+      });
+      if (!waypointsOkay) return;
+      const place = places[id];
+      if (place.stops) {
+        let groupOkay = true;
+        place.stops.forEach(stopId => {
+          if (!groupOkay) return;
+          const venue = places[stopId];
+          groupOkay = appendLeg(venue.node, venue.name);
+        });
+        if (groupOkay) visitedStops.push(id);
+      } else if (appendLeg(place.node, place.name)) {
+        visitedStops.push(id);
+      }
     });
     return {points,missingLegs,visitedStops};
   }
@@ -133,7 +154,7 @@
     const labelHeight=sub?54:36;
     const labelClass=isRegistration?'pin-label-bg registration-label-bg':'pin-label-bg';
     const pinClass=isVr?'place-pin vr-pin':'place-pin';
-    const icon=isVr?'V':isRegistration?'R':name==='Thrift Store'?'T':name==='Live Music'?'♫':name==='Simulation Area'?'S':name==='Food Court'?'F':name==='Mime Show'?'M':name==='Puppet Show'?'P':name==='Stage Show'?'S':name==='Art Gallery Walk'?'A':'D';
+    const icon=isVr?'V':isRegistration?'R':name==='Thrift Store'?'T':name==='Live Music'?'♫':name==='Simulation Area'?'S':name==='Food Court'?'F':name==='Mime & Puppet Show'?'M':name==='Mime Show'?'M':name==='Puppet Show'?'P':name==='Stage Show'?'S':name==='Art Gallery Walk'?'A':'D';
     return '<g class="'+pinClass+'" transform="translate('+x+' '+y+')">'+
       '<circle class="pin-halo" r="22"/><circle class="pin-core" r="15"/><text class="pin-icon" y="1">'+icon+'</text>'+
       '<g transform="translate('+(labelPoint[0]-x)+' '+(labelPoint[1]-y)+')">'+
@@ -162,10 +183,18 @@
   const route=buildRoute();
   const routeString=pathData(route.points);
   const registrationPin=pinMarkup(settings.registration.name,settings.registration.pin[0],settings.registration.pin[1],settings.registration.label,settings.registration.sub,true,false);
-  const venuePins=Object.keys(places).filter(id=>route.visitedStops.includes(id)).map(id=>{
+  const venuePins=Object.keys(places).filter(id=>route.visitedStops.includes(id) && id!=='mimePuppet').map(id=>{
     const p=places[id];return pinMarkup(p.name,p.pin[0],p.pin[1],p.label,p.sub||'',false,false);
   }).join('');
-  const vrPin=pinMarkup('VR Room',488,205,[511,180],'',false,true);
+  const mimePuppetPins=route.visitedStops.includes('mimePuppet')
+    ? pinMarkup(places.mime.name,places.mime.pin[0],places.mime.pin[1],places.mime.label,places.mime.sub,false,false)
+      + pinMarkup(places.puppet.name,places.puppet.pin[0],places.puppet.pin[1],places.puppet.label,places.puppet.sub,false,false)
+    : '';
+  const yogaRegistrationPassPin=routeMode==='red'
+    ? pinMarkup('Registration Desk',1368,452,[1190,510],'',false,false)
+    : '';
+  // VR Room is at the top-left corner inside the Old Academic Block.
+  const vrPin=pinMarkup('VR Room',88,205,[111,180],'',false,true);
 
   const svg = [
   '<svg id="campusMap" class="map-canvas" viewBox="0 0 1980 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Static top-down 2D campus map with venue markers and a colour-coded walking path">',
@@ -251,8 +280,8 @@
   '<g class="active-route"><path class="route-halo" d="'+routeString+'"/><path class="route-line" d="'+routeString+'"/>'+routeArrows(route.points)+'</g>',
 
   // Venue pins remain at their original venue locations; registration and dispersal change by route.
-  '<g class="venue-pins">'+venuePins+'</g>',
-  '<g class="registration-pin">'+registrationPin+'</g>',
+  '<g class="venue-pins">'+venuePins+mimePuppetPins+'</g>',
+  '<g class="registration-pin">'+registrationPin+yogaRegistrationPassPin+'</g>',
   '<g class="vr-location">'+vrPin+'</g>',
   '<g class="north-mark" transform="translate(94 212)"><path d="M0 28V0M-8 9L0 0L8 9"/><text x="0" y="48">N</text></g>',
   '</svg>'
