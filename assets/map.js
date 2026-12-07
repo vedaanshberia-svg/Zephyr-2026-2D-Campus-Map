@@ -167,6 +167,8 @@
     return points.map((point,index) => (index ? 'L ' : 'M ')+point[0]+' '+point[1]).join(' ');
   }
 
+  const route=buildRoute();
+  const routeString=pathData(route.points);
   const routeLength = route.points.reduce((total,point,index) => {
     if (!index) return total;
     const previous = route.points[index-1];
@@ -213,8 +215,6 @@
       '<path class="walkway" stroke-width="'+width+'" d="M '+p[0]+' '+p[1]+' L '+q[0]+' '+q[1]+'"/>';
   }).join('');
 
-  const route=buildRoute();
-  const routeString=pathData(route.points);
   const registrationPin=pinMarkup(settings.registration.name,settings.registration.pin[0],settings.registration.pin[1],settings.registration.label,settings.registration.sub,true,false);
   const gatePin='<g class="main-gate-origin"><circle class="gate-origin-halo" cx="1925" cy="542" r="26"/><circle class="gate-origin-core" cx="1925" cy="542" r="14"/><text x="1870" y="615" class="gate-origin-label">MAIN GATE</text></g>';
   const venuePins=Object.keys(places).filter(id=>route.visitedStops.includes(id) && id!=='mimePuppet').map(id=>{
