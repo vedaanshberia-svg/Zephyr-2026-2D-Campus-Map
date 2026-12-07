@@ -1,78 +1,272 @@
-(function(){
-'use strict';
-var routeMode=document.body.dataset.route||'green';
-var nodes={
-gate:[1925,542],fc:[1865,542],pitchE:[1832,542],pitchNE:[1832,294],pitchN:[1658,294],pitchNW:[1462,294],artNE:[1446,294],pitchSW:[1462,760],pitchW:[1462,542],
-postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
-gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],courtW:[532,344],simMid:[690,444],cementBridge:[790,444],liveMusicMid:[875,444],cementN:[532,444],cementE:[935,444],
-Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],
-Aent:[532,290],Ain:[405,290],puppetStage:[405,435],Afront:[405,485],Ayard:[215,290],newCorner:[674,665],Gent:[654,665],southCorner:[674,760],s2:[935,760],s1:[1365,760],pitchSE:[1832,760]
-};
-var edges=[
-['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],['artNE','yogaRightNorth'],['pitchNW','pitchW'],
-['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
-['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','courtW'],
-['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','puppetStage'],['puppetStage','Afront'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
-['newDrop','newCorner'],['newCorner','Gent'],['newCorner','southCorner'],['southCorner','s2'],['s2','s1'],['s1','pitchSW'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE']
-];
-var blocked=new Set(['oldFrontAve->Afront','Afront->puppetStage','puppetStage->Ain','Ain->Aent','pitchSW->s1']);
-var places={
-art:{name:'Art Gallery Walk',icon:'A',x:1446,y:446,node:'yogaRightMid',label:[1472,418]},
-thrift:{name:'Thrift Store',icon:'T',x:790,y:255,node:'thriftEnt',label:[814,229]},
-live:{name:'Live Music',icon:'♫',x:875,y:444,node:'liveMusicMid',label:[910,418]},
-simulation:{name:'Simulation Area',icon:'S',x:690,y:444,node:'simMid',label:[602,416]},
-food:{name:'Food Court',icon:'F',x:405,y:290,node:'Ain',label:[247,263]},
-mime:{name:'Mime Show',icon:'M',x:1832,y:542,node:'pitchE',label:[1668,514]},
-puppet:{name:'Puppet Show',icon:'P',x:405,y:435,node:'puppetStage',label:[430,408]},
-stage:{name:'Stage Show',sub:'Auditorium',icon:'S',x:654,y:665,node:'Gent',label:[680,638]},
-dispersal:{name:'Dispersal Area',icon:'D',x:935,y:760,node:'s2',label:[960,785]}
-};
-var groups={
-green:{start:'yogaRightMid',reg:{x:1368,y:452,label:[1220,492],name:'Registration Desk',sub:''},sequence:['art','thrift','live','simulation','food','mime','puppet','stage','dispersal']},
-red:{start:'regRed',reg:{x:560,y:542,label:[580,576],name:'Registration Desk',sub:'AB 2 Lobby'},sequence:['stage','art','thrift','live','simulation','food','mime','puppet','dispersal']},
-blue:{start:'yogaRightMid',reg:{x:1368,y:452,label:[1220,492],name:'Registration Desk',sub:'Child handover'},sequence:['live','simulation','thrift','art','food','mime','puppet','stage','dispersal']}
-};
-var settings=groups[routeMode]||groups.green;
-var graph={};
-Object.keys(nodes).forEach(function(id){graph[id]=[];});
-edges.forEach(function(edge){var a=edge[0],b=edge[1],w=Math.hypot(nodes[a][0]-nodes[b][0],nodes[a][1]-nodes[b][1]);if(!blocked.has(a+'->'+b))graph[a].push({to:b,w:w});if(!blocked.has(b+'->'+a))graph[b].push({to:a,w:w});});
-function shortest(start,end){
-if(!graph[start]||!graph[end])return null;
-var d={},prev={},done=new Set();Object.keys(nodes).forEach(function(id){d[id]=Infinity;});d[start]=0;
-while(true){var cur=null,best=Infinity;Object.keys(nodes).forEach(function(id){if(!done.has(id)&&d[id]<best){cur=id;best=d[id];}});if(cur===null||cur===end)break;done.add(cur);graph[cur].forEach(function(e){if(!done.has(e.to)&&d[cur]+e.w<d[e.to]){d[e.to]=d[cur]+e.w;prev[e.to]=cur;}});}
-if(!Number.isFinite(d[end]))return null;var out=[end],p=end;while(p!==start){p=prev[p];if(!p)return null;out.unshift(p);}return out;
-}
-function addPoint(list,p){var q=list[list.length-1];if(!q||Math.hypot(q[0]-p[0],q[1]-p[1])>.5)list.push([p[0],p[1]]);}
-function buildRoute(){
-var pts=[],missing=[];addPoint(pts,[settings.reg.x,settings.reg.y]);addPoint(pts,nodes[settings.start]);var current=settings.start;
-settings.sequence.forEach(function(id){var place=places[id],leg=shortest(current,place.node);if(!leg){missing.push(current+' → '+place.node);return;}leg.forEach(function(n){addPoint(pts,nodes[n]);});addPoint(pts,[place.x,place.y]);current=place.node;});
-return{points:pts,missing:missing};
-}
-function pathData(pts){return pts.map(function(p,i){return(i?'L ':'M ')+p[0]+' '+p[1];}).join(' ');}
-function pin(p,isReg){
-var name=isReg?settings.reg.name:p.name,icon=isReg?'R':p.icon,x=isReg?settings.reg.x:p.x,y=isReg?settings.reg.y:p.y,label=isReg?settings.reg.label:p.label,sub=isReg?settings.reg.sub:(p.sub||''),w=Math.max(142,Math.min(330,name.length*13+30)),h=sub?62:42,cls=isReg?'pin-label-bg registration-label-bg':'pin-label-bg';
-return '<g class="place-pin'+(isReg?' registration-pin':'')+'" transform="translate('+x+' '+y+')"><circle class="pin-halo" r="27"/><circle class="pin-core" r="18"/><text class="pin-icon" y="1">'+icon+'</text><g transform="translate('+(label[0]-x)+' '+(label[1]-y)+')"><rect class="'+cls+'" x="0" y="-30" width="'+w+'" height="'+h+'" rx="11"/><text class="pin-label" x="13" y="-6">'+name+'</text>'+(sub?'<text class="pin-sub-label" x="13" y="17">'+sub+'</text>':'')+'</g></g>';
-}
-function vrPin(){
-var x=488,y=207,lx=512,ly=184;
-return '<g class="place-pin vr-pin" transform="translate('+x+' '+y+')"><circle class="pin-halo" r="28"/><circle class="pin-core" r="19"/><text class="pin-icon" y="1">V</text><g transform="translate('+(lx-x)+' '+(ly-y)+')"><rect class="pin-label-bg" x="0" y="-30" width="142" height="42" rx="11"/><text class="pin-label" x="13" y="0">VR Room</text></g></g>';
-}
-var result=buildRoute(),routePath=pathData(result.points);
-var walkway=edges.map(function(e){var a=nodes[e[0]],b=nodes[e[1]];return '<path class="walkway-outline" d="M '+a[0]+' '+a[1]+' L '+b[0]+' '+b[1]+'"/><path class="walkway" d="M '+a[0]+' '+a[1]+' L '+b[0]+' '+b[1]+'"/>';}).join('');
-var pins=Object.keys(places).map(function(id){return pin(places[id]);}).join('')+pin({},true)+vrPin();
-var svg='<svg id="campusMap" class="map-canvas" viewBox="0 0 1980 900" role="img" aria-label="Top-down campus map with locations and colour-coded walking path"><defs><filter id="softShadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#273b2b" flood-opacity=".14"/></filter><filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="var(--route)" flood-opacity=".28"/></filter><marker id="routeArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1 1 L11 6 L1 11z" class="route-arrow"/></marker><pattern id="mapGrid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0 L0 0 0 42" fill="none" stroke="#e6ece5" stroke-width="1"/></pattern></defs><rect class="map-bg" width="1980" height="900"/><rect width="1980" height="900" fill="url(#mapGrid)" opacity=".8"/><path class="campus-boundary" d="M15 145 H1925 V835 H375 V575 H15 Z"/><rect class="zone zone-court" x="596" y="175" width="372" height="160" rx="22"/><rect class="zone zone-cement" x="596" y="348" width="372" height="176" rx="20"/><rect class="zone zone-garden" x="982" y="378" width="260" height="136" rx="20"/><path d="M1112 378 V514" stroke="#b3cdb6" stroke-width="4" stroke-dasharray="8 8"/><rect class="zone zone-field" x="1522" y="336" width="274" height="382" rx="30"/><rect class="zone zone-forecourt" x="1838" y="315" width="84" height="440" rx="18"/><g class="buildings"><rect class="building building-red" x="55" y="175" width="460" height="310" rx="27"/><rect x="135" y="255" width="300" height="150" rx="16" fill="#dce9d9" stroke="#b9cfb7" stroke-width="4"/><path class="building-detail" d="M135 330 H435 M285 255 V405"/><text class="building-label" x="285" y="224">OLD ACADEMIC BLOCK</text><rect class="building-roof" x="985" y="195" width="360" height="120" rx="20"/><path class="building-detail" d="M1105 195 V315 M1225 195 V315"/><rect class="building-roof" x="720" y="600" width="475" height="110" rx="18"/><path class="building-detail" d="M840 600 V710 M960 600 V710 M1080 600 V710"/><rect class="building-roof" x="1245" y="600" width="190" height="110" rx="18"/><rect class="building" x="425" y="605" width="223" height="190" rx="20"/><path class="building-detail" d="M480 605 V795 M535 605 V795 M590 605 V795"/><text class="building-label" x="536" y="690">STAGE SHOW</text><rect class="building-roof" x="1316" y="396" width="104" height="112" rx="18"/><path class="building-detail" d="M1342 396 V508 M1368 396 V508 M1394 396 V508"/></g><g class="zone-labels"><text class="zone-label" x="782" y="211">THRIFT COURT</text><text class="zone-label" x="1047" y="414">BAMBOO GARDEN</text><text class="zone-label" x="1177" y="414">WET GARDEN</text><text class="map-note" x="782" y="493" text-anchor="middle">CEMENT PLAZA</text><text class="map-note" x="1660" y="735" text-anchor="middle">CAMPUS FIELD</text></g><g class="walkways">'+walkway+'</g><g class="active-route"><path class="route-outline" d="'+routePath+'"/><path class="route-line" d="'+routePath+'" marker-mid="url(#routeArrow)" marker-end="url(#routeArrow)"/></g><g class="places">'+pins+'</g><g transform="translate(92 215)" opacity=".82"><path d="M0 31 V0 M-9 10 L0 0 L9 10" fill="none" stroke="#75877a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text class="north-mark" y="57">N</text></g></svg>';
-var mount=document.getElementById('mapMount');if(!mount)return;mount.innerHTML=svg;
-window.__ZEPHYR_2D_MAP_CHECK__=Object.freeze({routeMode:routeMode,sequence:settings.sequence.slice(),missingLegs:result.missing,routePointCount:result.points.length,routeColour:getComputedStyle(document.body).getPropertyValue('--route').trim()});
-var svgEl=document.getElementById('campusMap'),full={x:0,y:0,w:1980,h:900},view={x:0,y:0,w:1980,h:900},drag=null;
-function applyView(){svgEl.setAttribute('viewBox',view.x+' '+view.y+' '+view.w+' '+view.h);}
-function zoom(factor,fx,fy){var cx=Number.isFinite(fx)?fx:view.x+view.w/2,cy=Number.isFinite(fy)?fy:view.y+view.h/2,nw=Math.max(680,Math.min(full.w,view.w/factor)),nh=nw*full.h/full.w,rx=(cx-view.x)/view.w,ry=(cy-view.y)/view.h;view={x:Math.max(0,Math.min(full.w-nw,cx-rx*nw)),y:Math.max(0,Math.min(full.h-nh,cy-ry*nh)),w:nw,h:nh};applyView();}
-function toView(x,y){var r=svgEl.getBoundingClientRect();return{x:view.x+(x-r.left)/r.width*view.w,y:view.y+(y-r.top)/r.height*view.h};}
-document.getElementById('zoomIn').addEventListener('click',function(){zoom(1.24);});
-document.getElementById('zoomOut').addEventListener('click',function(){zoom(1/1.24);});
-document.getElementById('zoomReset').addEventListener('click',function(){view={x:0,y:0,w:1980,h:900};applyView();});
-svgEl.addEventListener('pointerdown',function(e){if(e.target.closest('.place-pin'))return;drag={x:e.clientX,y:e.clientY,view:{x:view.x,y:view.y}};svgEl.classList.add('dragging');svgEl.setPointerCapture(e.pointerId);});
-svgEl.addEventListener('pointermove',function(e){if(!drag)return;var r=svgEl.getBoundingClientRect(),dx=(e.clientX-drag.x)*view.w/r.width,dy=(e.clientY-drag.y)*view.h/r.height;view.x=Math.max(0,Math.min(full.w-view.w,drag.view.x-dx));view.y=Math.max(0,Math.min(full.h-view.h,drag.view.y-dy));applyView();});
-function stopDrag(){drag=null;svgEl.classList.remove('dragging');}
-svgEl.addEventListener('pointerup',stopDrag);svgEl.addEventListener('pointercancel',stopDrag);
-svgEl.addEventListener('wheel',function(e){e.preventDefault();var f=toView(e.clientX,e.clientY);zoom(e.deltaY<0?1.12:1/1.12,f.x,f.y);},{passive:false});
+(() => {
+  'use strict';
+
+  const routeMode = document.body.dataset.route || 'green';
+  const routeColours = { green: '#16a34a', red: '#dc2626', blue: '#2563eb' };
+  const routeColour = routeColours[routeMode] || routeColours.green;
+  const nodes = {
+    gate:[1925,542],fc:[1865,542],pitchE:[1832,542],pitchNE:[1832,294],pitchN:[1658,294],pitchNW:[1462,294],artNE:[1446,294],pitchSW:[1462,760],pitchW:[1462,542],
+    postFieldSouth:[1365,542],yogaRightSouth:[1446,542],yogaRightMid:[1446,446],yogaRightNorth:[1446,362],artWalk:[1047,362],artGardenNorth:[1047,378],bambooRightNorth:[1274,362],bambooRightMid:[1274,446],
+    gnB:[1005,362],gnBCourt:[1005,344],thriftEast:[875,344],thriftEnt:[790,344],courtW:[532,344],simMid:[690,444],cementBridge:[790,444],liveMusicMid:[875,444],cementN:[532,444],cementE:[935,444],
+    Dent:[1365,580],gsBC:[1095,542],Cent:[935,542],darkRoomEnt:[935,592],newDrop:[674,542],regRed:[560,542],oldRightAve:[532,542],simPathway:[480,542],oldFrontAve:[405,542],
+    Aent:[532,290],Ain:[405,290],puppetStage:[405,435],Afront:[405,485],Ayard:[215,290],newCorner:[674,665],Gent:[654,665],southCorner:[674,760],s2:[935,760],s1:[1365,760],pitchSE:[1832,760]
+  };
+
+  // The same campus walkway graph and one-way pedestrian restrictions as the original map.
+  const edges = [
+    ['gate','fc'],['fc','pitchE'],['pitchE','pitchNE'],['pitchNE','pitchN'],['pitchN','pitchNW'],['pitchNW','artNE'],['artNE','yogaRightNorth'],['pitchNW','pitchW'],
+    ['pitchW','yogaRightSouth'],['yogaRightSouth','postFieldSouth'],['postFieldSouth','Dent'],['postFieldSouth','gsBC'],['gsBC','Cent'],['Cent','darkRoomEnt'],['Cent','newDrop'],['newDrop','regRed'],['regRed','oldRightAve'],['oldRightAve','simPathway'],['simPathway','oldFrontAve'],
+    ['yogaRightNorth','yogaRightMid'],['yogaRightMid','yogaRightSouth'],['yogaRightNorth','bambooRightNorth'],['bambooRightNorth','bambooRightMid'],['bambooRightNorth','artWalk'],['artWalk','artGardenNorth'],['artWalk','gnB'],['gnB','gnBCourt'],['gnBCourt','thriftEast'],['thriftEast','thriftEnt'],['thriftEnt','courtW'],
+    ['courtW','Aent'],['Aent','Ain'],['Ain','Ayard'],['Ain','puppetStage'],['puppetStage','Afront'],['Afront','oldFrontAve'],['Aent','cementN'],['cementN','oldRightAve'],['cementN','simMid'],['simMid','cementBridge'],['cementBridge','liveMusicMid'],['liveMusicMid','cementE'],['thriftEnt','cementBridge'],['thriftEast','liveMusicMid'],['cementE','Cent'],
+    ['newDrop','newCorner'],['newCorner','Gent'],['newCorner','southCorner'],['southCorner','s2'],['s2','s1'],['s1','pitchSW'],['pitchSW','pitchW'],['pitchSW','pitchSE'],['pitchSE','pitchE']
+  ];
+  const blocked = new Set(['oldFrontAve->Afront','Afront->puppetStage','puppetStage->Ain','Ain->Aent','pitchSW->s1']);
+  const graph = Object.fromEntries(Object.keys(nodes).map(id => [id, []]));
+  edges.forEach(([a,b]) => {
+    const weight = Math.hypot(nodes[a][0]-nodes[b][0], nodes[a][1]-nodes[b][1]);
+    if (!blocked.has(a+'->'+b)) graph[a].push({to:b,weight});
+    if (!blocked.has(b+'->'+a)) graph[b].push({to:a,weight});
+  });
+
+  const places = {
+    art:{name:'Art Gallery Walk',node:'yogaRightMid',pin:[1446,446],label:[1472,418]},
+    thrift:{name:'Thrift Store',node:'thriftEnt',pin:[782,255],label:[806,229]},
+    live:{name:'Live Music',node:'liveMusicMid',pin:[875,456],label:[900,430]},
+    simulation:{name:'Simulation Area',node:'simMid',pin:[690,456],label:[602,430]},
+    food:{name:'Food Court',node:'Ain',pin:[380,290],label:[245,263]},
+    mime:{name:'Mime Show',node:'pitchE',pin:[1659,527],label:[1682,500]},
+    puppet:{name:'Puppet Show',node:'puppetStage',pin:[405,435],label:[430,408]},
+    stage:{name:'Stage Show',sub:'Auditorium',node:'Gent',pin:[536.5,700],label:[558,666]},
+    gateDispersal:{name:'Dispersal Area',node:'fc',pin:[1865,542],label:[1680,584]},
+    redDispersal:{name:'Dispersal Area',node:'s2',pin:[1020,760],label:[1044,784]}
+  };
+
+  const groups = {
+    green:{
+      startNode:'postFieldSouth',
+      registration:{pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:''},
+      sequence:['art','thrift','live','simulation','food','mime','puppet','stage','gateDispersal']
+    },
+    red:{
+      startNode:'regRed',
+      registration:{pin:[560,542],label:[582,574],name:'Registration Desk',sub:'AB 2 Lobby'},
+      sequence:['stage','art','thrift','live','simulation','food','mime','puppet','redDispersal']
+    },
+    blue:{
+      startNode:'postFieldSouth',
+      registration:{pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:'Child handover'},
+      sequence:['live','simulation','thrift','art','food','mime','puppet','stage','gateDispersal']
+    }
+  };
+  const settings = groups[routeMode] || groups.green;
+
+  function shortestPath(start,end) {
+    if (!graph[start] || !graph[end]) return null;
+    const distance = Object.fromEntries(Object.keys(nodes).map(id => [id,Infinity]));
+    const previous = {};
+    const visited = new Set();
+    distance[start] = 0;
+    while (true) {
+      let current = null;
+      let best = Infinity;
+      Object.keys(nodes).forEach(id => {
+        if (!visited.has(id) && distance[id] < best) { current = id; best = distance[id]; }
+      });
+      if (current === null || current === end) break;
+      visited.add(current);
+      graph[current].forEach(edge => {
+        const candidate = distance[current] + edge.weight;
+        if (!visited.has(edge.to) && candidate < distance[edge.to]) {
+          distance[edge.to] = candidate;
+          previous[edge.to] = current;
+        }
+      });
+    }
+    if (!Number.isFinite(distance[end])) return null;
+    const path = [end];
+    let cursor = end;
+    while (cursor !== start) {
+      cursor = previous[cursor];
+      if (!cursor) return null;
+      path.unshift(cursor);
+    }
+    return path;
+  }
+
+  function buildRoute() {
+    const points = [settings.registration.pin.slice(), nodes[settings.startNode].slice()];
+    const missingLegs = [];
+    const visitedStops = [];
+    let current = settings.startNode;
+    settings.sequence.forEach(id => {
+      const place = places[id];
+      const leg = shortestPath(current,place.node);
+      if (!leg) {
+        missingLegs.push(current+' → '+place.node);
+        return;
+      }
+      leg.slice(1).forEach(nodeId => points.push(nodes[nodeId].slice()));
+      visitedStops.push(id);
+      current = place.node;
+    });
+    return {points,missingLegs,visitedStops};
+  }
+
+  function pathData(points) {
+    return points.map((point,index) => (index ? 'L ' : 'M ')+point[0]+' '+point[1]).join(' ');
+  }
+
+  function routeArrows(points) {
+    const out=[];
+    for(let i=0;i<points.length-1;i++){
+      const a=points[i],b=points[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
+      const length=Math.hypot(dx,dy);
+      if(length<88) continue;
+      const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,angle=Math.atan2(dy,dx)*180/Math.PI;
+      out.push('<path class="route-arrow" d="M -5 -3.5 L 5 0 L -5 3.5 Z" transform="translate('+x+' '+y+') rotate('+angle+')" />');
+    }
+    return out.join('');
+  }
+
+  function pinMarkup(name,x,y,labelPoint,sub,isRegistration,isVr) {
+    const width=Math.max(112,Math.min(238,name.length*12.5+27));
+    const labelHeight=sub?54:36;
+    const labelClass=isRegistration?'pin-label-bg registration-label-bg':'pin-label-bg';
+    const pinClass=isVr?'place-pin vr-pin':'place-pin';
+    const icon=isVr?'V':isRegistration?'R':name==='Thrift Store'?'T':name==='Live Music'?'♫':name==='Simulation Area'?'S':name==='Food Court'?'F':name==='Mime Show'?'M':name==='Puppet Show'?'P':name==='Stage Show'?'S':name==='Art Gallery Walk'?'A':'D';
+    return '<g class="'+pinClass+'" transform="translate('+x+' '+y+')">'+
+      '<circle class="pin-halo" r="22"/><circle class="pin-core" r="15"/><text class="pin-icon" y="1">'+icon+'</text>'+
+      '<g transform="translate('+(labelPoint[0]-x)+' '+(labelPoint[1]-y)+')">'+
+      '<rect class="'+labelClass+'" x="0" y="-26" width="'+width+'" height="'+labelHeight+'" rx="10"/>'+
+      '<text class="pin-label" x="11" y="-3">'+name+'</text>'+
+      (sub?'<text class="pin-sub-label" x="11" y="17">'+sub+'</text>':'')+
+      '</g></g>';
+  }
+
+  // Walkway widths follow the original campus graph: 3.4m court lanes,
+  // 5.4m Old Block east corridor, 6.2m football-field edge, 10.2m main paths.
+  const rightCorridor = new Set(['courtW','Aent','cementN','oldRightAve']);
+  const courtEdge = new Set(['gnB','gnBCourt','thriftEast','thriftEnt','courtW']);
+  const pitchEdge = new Set(['pitchE','pitchNE','pitchN','pitchNW','pitchW','pitchSW','artNE','s1']);
+  const walkwayMarkup = edges.map(([a,b]) => {
+    const p=nodes[a],q=nodes[b],len=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    if(len<1)return '';
+    const isCourt=courtEdge.has(a)&&courtEdge.has(b);
+    const isRight=rightCorridor.has(a)&&rightCorridor.has(b);
+    const isPitch=pitchEdge.has(a)&&pitchEdge.has(b);
+    const width=isCourt?20:isRight?31:isPitch?36:59;
+    return '<path class="walkway-curb" stroke-width="'+(width+8)+'" d="M '+p[0]+' '+p[1]+' L '+q[0]+' '+q[1]+'"/>'+
+      '<path class="walkway" stroke-width="'+width+'" d="M '+p[0]+' '+p[1]+' L '+q[0]+' '+q[1]+'"/>';
+  }).join('');
+
+  const route=buildRoute();
+  const routeString=pathData(route.points);
+  const registrationPin=pinMarkup(settings.registration.name,settings.registration.pin[0],settings.registration.pin[1],settings.registration.label,settings.registration.sub,true,false);
+  const venuePins=Object.keys(places).filter(id=>route.visitedStops.includes(id)).map(id=>{
+    const p=places[id];return pinMarkup(p.name,p.pin[0],p.pin[1],p.label,p.sub||'',false,false);
+  }).join('');
+  const vrPin=pinMarkup('VR Room',488,205,[511,180],'',false,true);
+
+  const svg = [
+  '<svg id="campusMap" class="map-canvas" viewBox="0 0 1980 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Static top-down 2D campus map with venue markers and a colour-coded walking path">',
+  '<defs>',
+    '<pattern id="paverPattern" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#334155" stroke-width="1.3" opacity=".36"/></pattern>',
+    '<pattern id="roofPattern" width="23" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H23M0 7H23" stroke="#f2b7a0" stroke-width="1.1" opacity=".24"/></pattern>',
+    '<pattern id="grassPattern" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M5 26l4-7m13 9 3-6m-7-13 3-5" stroke="#b4d5a9" stroke-width="1.5" opacity=".26"/></pattern>',
+    '<pattern id="solarPattern" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#123c60"/><path d="M11 0V14M0 7H22" stroke="#7bb7d4" stroke-width="1"/></pattern>',
+    '<filter id="softShadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#020617" flood-opacity=".28"/></filter>',
+  '</defs>',
+  '<rect class="map-bg" width="1980" height="900"/>',
+  '<path class="campus-ground" d="M15 145 H1925 V835 H375 V575 H15 Z"/>',
+  '<path class="campus-pavers" d="M15 145 H1925 V835 H375 V575 H15 Z" fill="url(#paverPattern)"/>',
+
+  // Grounds and zones from the original overhead scene.
+  '<g class="zones">',
+    '<rect class="forecourt" x="1838" y="315" width="84" height="440" rx="5"/>',
+    '<rect class="thrift-court" x="596" y="175" width="372" height="160" rx="5"/>',
+    '<path class="court-markings" d="M610 190H954V320H610Z M782 190V320 M610 255H954 M782 255m-39 0a39 39 0 1 0 78 0a39 39 0 1 0 -78 0"/>',
+    '<rect class="cement-plaza" x="596" y="348" width="372" height="176" rx="3"/>',
+    '<path class="plaza-grid" d="M620 348V524M660 348V524M700 348V524M740 348V524M780 348V524M820 348V524M860 348V524M900 348V524M940 348V524M596 388H968M596 428H968M596 468H968M596 508H968"/>',
+    '<rect class="garden-outer" x="982" y="378" width="260" height="136" rx="7"/>',
+    '<rect class="garden-inner" x="995" y="390" width="234" height="112" rx="5"/>',
+    '<rect class="bamboo-garden" x="1000" y="395" width="106" height="102" rx="3"/>',
+    '<rect class="wet-garden" x="1117" y="395" width="106" height="102" rx="3"/>',
+    '<path d="M1112 378V514" stroke="#72896f" stroke-width="4" stroke-dasharray="7 7"/>',
+    '<path class="field-turf" d="M1540 344H1778Q1788 344 1788 356V698Q1788 710 1778 710H1540Q1528 710 1528 698V356Q1528 344 1540 344Z"/>',
+    '<path class="field-lines" d="M1540 354H1776V700H1540Z M1540 527H1776 M1658 354V700 M1658 527m-54 0a54 54 0 1 0 108 0a54 54 0 1 0 -108 0"/>',
+    '<rect class="south-drive" x="674" y="730" width="725" height="60" rx="4"/>',
+    '<path class="parking-lines" d="M705 735V785M746 735V785M787 735V785M828 735V785M869 735V785M910 735V785M951 735V785M992 735V785M1033 735V785M1074 735V785M1115 735V785M1156 735V785M1197 735V785M1238 735V785M1279 735V785M1320 735V785M1361 735V785"/>',
+  '</g>',
+
+  // Wide orthogonal walkways are drawn before buildings, just like the original scene.
+  '<g class="walkways">'+walkwayMarkup+'</g>',
+
+  // Old Academic Block: six separate roof wings around the open courtyard.
+  '<g class="buildings old-block">',
+    '<rect class="building-apron" x="47" y="167" width="476" height="326" rx="3"/>',
+    '<rect class="terracotta-roof" x="55" y="175" width="460" height="80"/>',
+    '<path class="roof-ridge" d="M70 215H500 M70 182H500 M70 248H500"/>',
+    '<path class="roof-facets" d="M55 175L285 215L515 175 M55 255L285 215L515 255"/>',
+    '<rect class="terracotta-roof" x="55" y="255" width="80" height="150"/>',
+    '<path class="roof-ridge" d="M95 263V397"/>',
+    '<rect class="terracotta-roof" x="435" y="255" width="80" height="8"/>',
+    '<rect class="terracotta-roof" x="435" y="317" width="80" height="88"/>',
+    '<path class="roof-ridge" d="M475 322V400"/>',
+    '<rect class="terracotta-roof" x="55" y="405" width="323" height="80"/>',
+    '<rect class="terracotta-roof" x="432" y="405" width="83" height="80"/>',
+    '<path class="roof-ridge" d="M65 445H368 M442 445H505"/>',
+    '<path class="roof-facets" d="M55 405L216 445L378 405 M432 405L474 445L515 405"/>',
+    '<rect class="courtyard-floor" x="135" y="255" width="300" height="150" rx="1"/>',
+    '<rect class="courtyard-walk" x="148" y="267" width="274" height="126" rx="2"/>',
+    '<path class="courtyard-lines" d="M148 330H422 M285 267V393"/>',
+    '<g class="courtyard-columns"><circle cx="138" cy="258" r="5"/><circle cx="285" cy="258" r="5"/><circle cx="432" cy="258" r="5"/><circle cx="138" cy="402" r="5"/><circle cx="285" cy="402" r="5"/><circle cx="432" cy="402" r="5"/></g>',
+    '<g class="food-truck truck-orange" transform="translate(196 300)"><rect x="-25" y="-10" width="50" height="20" rx="3"/><rect x="-17" y="-7" width="28" height="5" rx="1" class="truck-window"/><circle cx="-15" cy="11" r="4"/><circle cx="15" cy="11" r="4"/></g>',
+    '<g class="food-truck truck-blue" transform="translate(196 360)"><rect x="-25" y="-10" width="50" height="20" rx="3"/><rect x="-17" y="-7" width="28" height="5" rx="1" class="truck-window"/><circle cx="-15" cy="11" r="4"/><circle cx="15" cy="11" r="4"/></g>',
+    '<rect class="puppet-platform" x="376" y="416" width="58" height="31" rx="3"/><path class="puppet-stage-line" d="M382 425H428M382 439H428"/>',
+    '<rect class="side-portico" x="522" y="267" width="25" height="46" rx="2"/>',
+  '</g>',
+
+  // Academic wings and stage-show hall.
+  '<g class="buildings">',
+    '<g class="terracotta-building"><rect x="985" y="195" width="360" height="120" rx="2"/><path class="roof-facets" d="M985 195L1165 255L1345 195 M985 315L1165 255L1345 315"/><path class="roof-ridge" d="M1045 255H1285"/><rect class="roof-dormer" x="1154" y="276" width="22" height="15" rx="2"/><rect class="solar-panel" x="1035" y="213" width="116" height="23" rx="2"/><rect class="solar-panel" x="1180" y="213" width="116" height="23" rx="2"/></g>',
+    '<g class="terracotta-building"><rect x="720" y="600" width="475" height="110" rx="2"/><path class="roof-facets" d="M720 600L957 655L1195 600 M720 710L957 655L1195 710"/><path class="roof-ridge" d="M790 655H1125"/><rect class="roof-dormer" x="945" y="674" width="24" height="14" rx="2"/></g>',
+    '<g class="terracotta-building"><rect x="1245" y="600" width="190" height="110" rx="2"/><path class="roof-facets" d="M1245 600L1340 655L1435 600 M1245 710L1340 655L1435 710"/><path class="roof-ridge" d="M1285 655H1395"/></g>',
+    '<g class="stage-hall"><rect class="stage-hall-roof" x="425" y="605" width="223" height="190" rx="4"/><rect class="stage-hall-lawn" x="454" y="628" width="165" height="144" rx="3"/><rect class="stage-hall-atrium" x="482" y="651" width="110" height="98" rx="3"/><path class="stage-hall-lines" d="M482 700H592M536 651V749"/></g>',
+    '<g class="yoga-pavilion"><rect class="yoga-deck" x="1316" y="396" width="104" height="112" rx="3"/><rect class="yoga-roof" x="1324" y="404" width="88" height="96" rx="2"/><path class="yoga-roof-line" d="M1368 404V500M1324 452H1412"/><g class="yoga-columns"><circle cx="1324" cy="404" r="4"/><circle cx="1412" cy="404" r="4"/><circle cx="1324" cy="500" r="4"/><circle cx="1412" cy="500" r="4"/><circle cx="1368" cy="404" r="4"/><circle cx="1368" cy="500" r="4"/></g></g>',
+  '</g>',
+
+  // Small overhead details from the source world: booths, trees, bamboo and wetland.
+  '<g class="venue-details">',
+    '<g class="thrift-booths"><rect x="635" y="199" width="52" height="24" rx="3"/><rect x="711" y="199" width="52" height="24" rx="3"/><rect x="787" y="199" width="52" height="24" rx="3"/><rect x="863" y="199" width="52" height="24" rx="3"/></g>',
+    '<g class="sim-booths"><rect x="625" y="392" width="44" height="42" rx="5"/><rect x="680" y="392" width="44" height="42" rx="5"/><rect x="735" y="392" width="44" height="42" rx="5"/></g>',
+    '<g class="music-stage"><rect x="844" y="425" width="62" height="42" rx="4"/><circle cx="860" cy="446" r="5"/><circle cx="882" cy="446" r="5"/></g>',
+    '<g class="garden-trees"><circle cx="1021" cy="416" r="10"/><circle cx="1052" cy="437" r="10"/><circle cx="1081" cy="476" r="9"/><circle cx="1025" cy="479" r="8"/><circle cx="1068" cy="414" r="7"/></g>',
+    '<g class="wetland-reeds"><path d="M1130 414l9-12m-9 12 1-16m19 39 11-13m-11 13 1-18m-17 35 10-12m-10 12 1-17m35-25 11-14m-11 14 2-17m-6 51 9-12m-9 12 1-17" /></g>',
+  '</g>',
+
+  // Campus perimeter with the main gate opening on the east side.
+  '<g class="perimeter"><path d="M15 145H1925V495 M1925 589V835H375V575H15V145" class="perimeter-wall"/><path d="M1925 495V589" class="gate-opening"/><path d="M1912 505V579M1938 505V579" class="gate-pillars"/></g>',
+
+  // One single route in the selected colour. The small arrows show direction without dominating the map.
+  '<g class="active-route"><path class="route-halo" d="'+routeString+'"/><path class="route-line" d="'+routeString+'"/>'+routeArrows(route.points)+'</g>',
+
+  // Venue pins remain at their original venue locations; registration and dispersal change by route.
+  '<g class="venue-pins">'+venuePins+'</g>',
+  '<g class="registration-pin">'+registrationPin+'</g>',
+  '<g class="vr-location">'+vrPin+'</g>',
+  '<g class="north-mark" transform="translate(94 212)"><path d="M0 28V0M-8 9L0 0L8 9"/><text x="0" y="48">N</text></g>',
+  '</svg>'
+  ].join('');
+
+  const mount=document.getElementById('mapMount');
+  if(!mount)return;
+  mount.innerHTML=svg;
+  window.__ZEPHYR_2D_MAP_CHECK__=Object.freeze({
+    routeMode:routeMode,
+    routeColour:routeColour,
+    sequence:settings.sequence.slice(),
+    missingLegs:route.missingLegs.slice(),
+    routePointCount:route.points.length,
+    allStopsConnected:route.missingLegs.length===0
+  });
 })();

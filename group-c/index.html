@@ -1,39 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7f3">
-  <meta name="description" content="Zephyr 2026 2D campus map with location markers and a colour-coded walking path.">
-  <title>Zephyr 2026 — Campus Map</title>
-  <link rel="stylesheet" href="../assets/map.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141c2b">
+<meta name="description" content="Zephyr 2026 static top-down 2D campus map with location pins and highlighted route.">
+<title>Zephyr 2026 — Campus Map</title>
+<link rel="stylesheet" href="../assets/map.css">
 </head>
 <body class="map-page" data-route="blue">
-  <header class="map-header">
-    <div class="map-brand">
-      <div class="map-logo" aria-hidden="true">Z</div>
-      <div>
-        <h1 class="map-title">Zephyr 2026 · Campus Map</h1>
-        <p class="map-kicker">Top-down 2D diagram · Locations and walking path</p>
-      </div>
-    </div>
-    <div class="map-status"><span class="status-dot"></span><span>Walking path</span></div>
-  </header>
-  <main class="map-main">
-    <section class="map-card" aria-label="Campus diagram">
-      <div id="mapMount" class="map-mount"></div>
-      <div class="map-controls" aria-label="Map controls">
-        <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
-        <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
-        <button id="zoomReset" type="button" aria-label="Reset map view">⌂</button>
-      </div>
-      <div class="map-legend">
-        <span class="legend-item"><span class="legend-route"></span>Walking path</span>
-        <span class="legend-item"><span class="legend-pin"></span>Location</span>
-      </div>
-    </section>
-  </main>
-  <footer class="map-footer">Sanskriti The Gurukul · Zephyr 2026</footer>
-  <script src="../assets/map.js"></script>
+<header class="map-header">
+<div class="map-brand"><div class="map-logo" aria-hidden="true">Z</div><div><h1 class="map-title">Zephyr 2026 · Campus Map</h1><p class="map-kicker">Top-down 2D campus view</p></div></div>
+<div class="map-status"><span class="status-dot"></span><span>Walking path</span></div>
+</header>
+<main class="map-main"><section class="map-card" aria-label="Static top-down campus map"><div id="mapMount" class="map-mount"></div></section></main>
+<footer class="map-footer">Sanskriti The Gurukul · Zephyr 2026</footer>
+<script src="../assets/map.js"></script>
 </body>
 </html>
