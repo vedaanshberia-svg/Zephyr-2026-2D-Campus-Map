@@ -1,53 +1,38 @@
-name: Validate Zephyr 2D Campus Maps
-
+name: Validate Zephyr 2D Campus Base Map
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Check JavaScript syntax
-        run: node --check assets/map.js
-
-      - name: Run 100 route and gate checks per colour
+        run: |
+          node --check assets/map-data.js
+          node --check assets/map.js
+      - name: Verify overhead campus base and all three pages
         run: node tests/verify-routes.mjs
-
-      - name: Verify the three separate static map pages
+      - name: Verify required static map assets
         run: |
           test -s index.html
           test -s assets/map.css
           test -s assets/map.js
-          grep -q 'data-route="green"' group-a/index.html
-          grep -q 'data-route="red"' group-b/index.html
-          grep -q 'data-route="blue"' group-c/index.html
-
-      - name: Verify the closed secondary gate and central entrance
+          test -s assets/map-data.js
+          test -s group-a/index.html
+          test -s group-b/index.html
+          test -s group-c/index.html
+      - name: Ensure navigation overlays and map controls stay absent
         run: |
-          grep -q 'secondary-gate-closed' assets/map.js
-          grep -Fq 'oldBlockCentralGate:[405,485]' assets/map.js
-          ! grep -Eiq 'oldBlockEastDoor|oldBlockSideGate|secondaryGateNode|sideGateNode' assets/map.js
-
-      - name: Verify fixed animated map
-        run: |
-          grep -q 'moving-route-pointer' assets/map.js
-          grep -q 'animateMotion' assets/map.js
-          grep -q 'calcMode="paced"' assets/map.js
-          grep -q 'secondary-gate-cross' assets/map.js
-          grep -q "pinMarkup('VR Room',480,460" assets/map.js
-          ! grep -Eiq 'navigator\.geolocation|watchPosition|getCurrentPosition|google\.maps|WebGLRenderer|OrbitControls|pointerdown|pointermove|zoomIn|zoomOut|wheel' assets/map.js
+          ! grep -Eiq 'animateMotion|moving-route-pointer|flow-arrow|route-line|route-flow|watchPosition|navigator\.geolocation|OrbitControls|pointerdown|pointermove|zoomIn|zoomOut' assets/map.js
+          ! grep -Eiq 'VR Room|bottom-right corner' assets/map.js

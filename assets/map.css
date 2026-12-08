@@ -1,137 +1,75 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-:root{color-scheme:light;--route:#16a34a;--route-soft:rgba(22,163,74,.14);--ink:#17231d;--paper:#f4f7f3;font-family:'DM Sans',system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:var(--paper);color:var(--ink)}
-body{min-height:100vh}
+:root{color-scheme:dark;--paper:#101925;--ink:#edf2f7;font-family:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--paper);color:var(--ink)}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.landing{display:grid;place-items:center;min-height:100vh;padding:28px 18px;background:radial-gradient(circle at 50% 0%,#e5f1e7 0,#f4f7f3 54%)}
-.landing-shell{width:min(100%,560px);text-align:center}
-.brand-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 22px;border-radius:19px;background:#172a20;color:#fff;font:800 30px 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 30px #15281d25}
-.eyebrow{color:#738078;font-size:11px;font-weight:800;letter-spacing:.19em}
-.landing h1{margin:9px 0 0;font:800 clamp(32px,8vw,48px) 'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em}
-.landing-subtitle{margin:3px 0 0;color:#4b5b51;font-size:18px;font-weight:700}
-.landing-copy{max-width:420px;margin:17px auto 27px;color:#67756c;font-size:14px;line-height:1.65}
-.map-choices{display:grid;gap:12px;text-align:left}
-.choice{display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid #e5ebe4;border-radius:18px;background:#fff;box-shadow:0 8px 26px #1a35220a;transition:transform .18s ease,box-shadow .18s ease}
-.choice:hover{transform:translateY(-2px);box-shadow:0 13px 30px #1a352216}
-.choice-dot{flex:0 0 auto;width:13px;height:13px;border-radius:50%;background:var(--choice);box-shadow:0 0 0 6px var(--choice-soft);margin:0 7px 0 3px}
-.choice-green{--choice:#16a34a;--choice-soft:#16a34a1c}.choice-red{--choice:#dc2626;--choice-soft:#dc26261c}.choice-blue{--choice:#2563eb;--choice-soft:#2563eb1c}
-.choice strong,.choice small{display:block}.choice strong{font-size:15px;font-weight:800}.choice small{margin-top:3px;color:#7a877e;font-size:12px}.choice-arrow{margin-left:auto;color:#86928a;font-size:20px}
-.landing-foot{margin:25px 0 0;color:#89958d;font-size:11px;letter-spacing:.04em}
-.map-page{--route:#16a34a;--route-soft:rgba(22,163,74,.14);display:flex;flex-direction:column;width:100%;height:100vh;min-height:420px;overflow:hidden;background:#111a28}
-.map-page[data-route=red]{--route:#dc2626;--route-soft:rgba(220,38,38,.14)}
-.map-page[data-route=blue]{--route:#2563eb;--route-soft:rgba(37,99,235,.14)}
-.map-header{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:6px clamp(14px,2vw,26px);border-bottom:1px solid #d8e0dc;background:#f7faf7}
-.map-brand{display:flex;align-items:center;gap:11px;min-width:0}
-.map-logo{display:grid;flex:0 0 auto;place-items:center;width:38px;height:38px;border-radius:12px;background:#172a20;color:#fff;font:800 20px 'Plus Jakarta Sans',sans-serif}
-.map-title{margin:0;font:800 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
-.map-kicker{margin:2px 0 0;color:#748078;font-size:11px;font-weight:700;letter-spacing:.04em}
-.map-status{display:flex;align-items:center;gap:8px;color:#65736a;font-size:11px;font-weight:700;white-space:nowrap}
-.status-dot{width:8px;height:8px;border-radius:50%;background:var(--route);box-shadow:0 0 0 4px var(--route-soft)}
-.map-main{position:relative;flex:1;min-height:0;padding:5px;background:#111a28}
-.map-card{position:relative;width:100%;height:100%;overflow:hidden;border:1px solid #344153;border-radius:10px;background:#141c2b}
-.map-mount{width:100%;height:100%}
-.map-canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;user-select:none;pointer-events:none}
-.map-footer{display:flex;justify-content:center;min-height:18px;padding:2px 10px 5px;background:#111a28;color:#9aa8b6;font-size:9px;letter-spacing:.035em}
-.map-bg{fill:#0d1725}
-.campus-ground{fill:#141c2b;stroke:#475569;stroke-width:9;stroke-linejoin:round}
-.campus-pavers{opacity:.9}
-.forecourt{fill:#283548;stroke:#0b1220;stroke-width:8}
-.thrift-court{fill:#8e4738;stroke:#0b1220;stroke-width:9}
-.court-markings{fill:none;stroke:#efd6c2;stroke-width:3;opacity:.72}
-.cement-plaza{fill:#b6c1cc;stroke:#0b1220;stroke-width:9}
-.plaza-grid{fill:none;stroke:#8293a4;stroke-width:1.2;opacity:.38}
-.garden-outer{fill:#334155;stroke:#8a9a86;stroke-width:6}
-.garden-inner{fill:#24643c;stroke:#b6c1a3;stroke-width:4}
-.bamboo-garden{fill:#1b5233;stroke:#83a77a;stroke-width:2}
-.wet-garden{fill:#315e50;stroke:#83a77a;stroke-width:2}
-.field-turf{fill:#1b5031;stroke:#0b1220;stroke-width:10}
-.field-lines{fill:none;stroke:#dcebd5;stroke-width:3;opacity:.76}
-.south-drive{fill:#283548;stroke:#0b1220;stroke-width:7}
-.parking-lines{fill:none;stroke:#a8b4c0;stroke-width:2;opacity:.46}
-.walkway-curb{fill:none;stroke:#0b1220;stroke-linecap:round;stroke-linejoin:round}
-.walkway{fill:none;stroke:#283548;stroke-linecap:round;stroke-linejoin:round}
-.building-apron{fill:#0b1220;stroke:#475569;stroke-width:4}
-.terracotta-roof{fill:#6e342c;stroke:#351c1b;stroke-width:5}
-.roof-ridge{fill:none;stroke:#a85b46;stroke-width:5;stroke-linecap:round;opacity:.94}
-.roof-facets{fill:#8b4032;stroke:#4e2724;stroke-width:2;opacity:.88}
-.roof-dormer{fill:#b6aa9a;stroke:#3d302b;stroke-width:3}
-.solar-panel{fill:url(#solarPattern);stroke:#a9c4d5;stroke-width:2}
-.courtyard-floor{fill:#cbd5e1;stroke:#0b1220;stroke-width:5}
-.courtyard-walk{fill:#929eaa;stroke:#eef2f7;stroke-width:3}
-.courtyard-lines{fill:none;stroke:#e8edf2;stroke-width:2;opacity:.65}
-.courtyard-columns circle{fill:#e7e0d3;stroke:#4b5563;stroke-width:2}
-.food-truck rect{stroke:#111827;stroke-width:3}
-.truck-orange rect:first-child{fill:#f97316}.truck-blue rect:first-child{fill:#0ea5e9}
-.food-truck .truck-window{fill:#1e293b;stroke:#cbd5e1;stroke-width:1}
-.food-truck circle{fill:#111827;stroke:#94a3b8;stroke-width:1.5}
-.puppet-platform{fill:#453b52;stroke:#d6c5ac;stroke-width:3}
-.puppet-stage-line{fill:none;stroke:#e9d5aa;stroke-width:3}
-.side-portico{fill:#8b4032;stroke:#e3b68b;stroke-width:3}
-.stage-hall-roof{fill:#475569;stroke:#0b1220;stroke-width:8}
-.stage-hall-lawn{fill:#315e50;stroke:#a3b7a3;stroke-width:3}
-.stage-hall-atrium{fill:#334155;stroke:#9baab5;stroke-width:4}
-.stage-hall-lines{fill:none;stroke:#8797a4;stroke-width:3}
-.yoga-deck{fill:#475569;stroke:#0b1220;stroke-width:6}
-.yoga-roof{fill:#8f5927;stroke:#e2b982;stroke-width:4}
-.yoga-roof-line{fill:none;stroke:#e5c79b;stroke-width:3}
-.yoga-columns circle{fill:#f7f3eb;stroke:#5b6470;stroke-width:2}
-.thrift-booths rect{fill:#e2b85d;stroke:#4b3325;stroke-width:3}
-.sim-booths rect{fill:#243c68;stroke:#6c9ed6;stroke-width:3}
-.music-stage rect{fill:#47365f;stroke:#de9cba;stroke-width:3}
-.music-stage circle{fill:#e8c9a7}
-.garden-trees circle{fill:#2d8a50;stroke:#9ac68a;stroke-width:2}
-.wetland-reeds{fill:none;stroke:#b9cf8b;stroke-width:3;stroke-linecap:round}
-.perimeter-wall{fill:none;stroke:#475569;stroke-width:13;stroke-linejoin:round;stroke-linecap:square}
-.gate-opening{stroke:#fbbf24;stroke-width:5;stroke-dasharray:5 5}
-.gate-pillars{fill:none;stroke:#f59e0b;stroke-width:9}
-.route-halo{fill:none;stroke:#f8fafc;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;opacity:.98}
-.route-line{fill:none;stroke:var(--route);stroke-width:17;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px var(--route-soft))}
-.route-flow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 28;opacity:.92;animation:route-flow 4.5s linear infinite;pointer-events:none}
-@keyframes route-flow{to{stroke-dashoffset:-62}}
-.flow-arrow path{fill:#fff;stroke:var(--route);stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #101827aa)}
-.moving-route-pointer .pointer-halo{fill:#fff;stroke:var(--route);stroke-width:5;filter:drop-shadow(0 2px 6px #111827aa)}
-.moving-route-pointer .pointer-core{fill:var(--route);stroke:#fff;stroke-width:2}
-.moving-route-pointer .pointer-arrow{fill:#fff;stroke:#fff;stroke-width:1;stroke-linejoin:round}
-.place-pin{filter:url(#softShadow)}
-.pin-halo{fill:var(--route-soft);stroke:var(--route);stroke-width:3}
-.pin-core{fill:var(--route);stroke:#fff;stroke-width:4}
-.pin-icon{fill:#fff;font:900 20px 'DM Sans',sans-serif;text-anchor:middle;dominant-baseline:central}
-.pin-label-bg{fill:#f8fafc;stroke:var(--route);stroke-width:2.6;filter:url(#softShadow)}
-.pin-label{fill:#17231d;font:900 23px 'DM Sans',sans-serif}
-.pin-sub-label{fill:#536157;font:800 17px 'DM Sans',sans-serif}
-.registration-label-bg{stroke-width:4}
-.main-gate-origin .gate-origin-halo{fill:var(--route-soft);stroke:var(--route);stroke-width:4}
-.main-gate-origin .gate-origin-core{fill:var(--route);stroke:#fff;stroke-width:3}
-.gate-origin-label{fill:#fff;font:900 18px 'DM Sans',sans-serif;letter-spacing:1px;paint-order:stroke;stroke:#0d1725;stroke-width:5px;stroke-linejoin:round}
-.food-stall .stall-awning{fill:#f0b44b;stroke:#5d3425;stroke-width:2.5}
-.food-stall .stall-counter{fill:#d48a44;stroke:#4c3025;stroke-width:2.5}
-.food-stall .stall-front{fill:none;stroke:#f6dfb5;stroke-width:2}
-.puppet-platform{fill:#d5a15d;stroke:#f3dfbc;stroke-width:3}
-.puppet-stage-line{fill:none;stroke:#623c35;stroke-width:3}
-
-.registration-label-bg{stroke-width:3}
-.vr-pin .pin-halo{fill:rgba(139,92,246,.18);stroke:#8b5cf6}
-.vr-pin .pin-core{fill:#7c3aed}
-.vr-pin .pin-label-bg{stroke:#8b5cf6;stroke-width:3}
-.north-mark path{fill:none;stroke:#dbe5dc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.north-mark text{fill:#dbe5dc;font:800 16px 'DM Sans',sans-serif;text-anchor:middle}
-@media(max-width:650px){
- .map-header{min-height:50px;padding:6px 10px}
- .map-logo{width:32px;height:32px;border-radius:10px;font-size:17px}
- .map-title{font-size:13px}.map-kicker{font-size:9px}.map-status{font-size:9px}
- .map-main{padding:2px}.map-card{border-radius:4px}
- .map-footer{font-size:8px}
-}
+.landing{display:grid;place-items:center;min-height:100vh;padding:28px 18px;background:radial-gradient(circle at 50% 0%,#213b35 0,#101925 58%)}
+.landing-shell{width:min(100%,560px);text-align:center}.brand-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 22px;border-radius:19px;background:#e2e8f0;color:#172033;font:800 30px 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 30px #0006}
+.eyebrow{color:#a9bbb2;font-size:11px;font-weight:800;letter-spacing:.19em}.landing h1{margin:9px 0 0;font:800 clamp(32px,8vw,48px) 'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em;color:#f8fafc}
+.landing-subtitle{margin:3px 0 0;color:#d4dfd8;font-size:18px;font-weight:700}.landing-copy{max-width:420px;margin:17px auto 27px;color:#a7b3bd;font-size:14px;line-height:1.65}
+.map-choices{display:grid;gap:12px;text-align:left}.choice{display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid #39485a;border-radius:18px;background:#1b2838;box-shadow:0 8px 26px #0002;transition:transform .18s ease,box-shadow .18s ease}
+.choice:hover{transform:translateY(-2px);box-shadow:0 13px 30px #0005}.choice-dot{flex:0 0 auto;width:13px;height:13px;border-radius:50%;background:var(--choice);box-shadow:0 0 0 6px var(--choice-soft);margin:0 7px 0 3px}
+.choice-green{--choice:#16a34a;--choice-soft:#16a34a35}.choice-red{--choice:#dc2626;--choice-soft:#dc262635}.choice-blue{--choice:#2563eb;--choice-soft:#2563eb35}
+.choice strong,.choice small{display:block}.choice strong{font-size:15px;font-weight:800;color:#f8fafc}.choice small{margin-top:3px;color:#a8b5c1;font-size:12px}.choice-arrow{margin-left:auto;color:#b4c0cb;font-size:20px}
+.landing-foot{margin:25px 0 0;color:#8795a2;font-size:11px;letter-spacing:.04em}
+.map-page{display:flex;flex-direction:column;width:100%;height:100vh;min-height:420px;overflow:hidden;background:#101925}
+.map-header{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:6px clamp(14px,2vw,26px);border-bottom:1px solid #334155;background:#172333}
+.map-brand{display:flex;align-items:center;gap:11px;min-width:0}.map-logo{display:grid;flex:0 0 auto;place-items:center;width:38px;height:38px;border-radius:12px;background:#e2e8f0;color:#172033;font:800 20px 'Plus Jakarta Sans',sans-serif}
+.map-title{margin:0;font:800 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;color:#f8fafc}.map-kicker{margin:2px 0 0;color:#a8b5c1;font-size:11px;font-weight:700;letter-spacing:.04em}
+.map-status{display:flex;align-items:center;gap:8px;color:#afbdc8;font-size:11px;font-weight:700;white-space:nowrap}.status-dot{width:8px;height:8px;border-radius:50%;background:#79b77d;box-shadow:0 0 0 4px #79b77d30}
+.map-main{position:relative;flex:1;min-height:0;padding:5px;background:#101925}.map-card{position:relative;width:100%;height:100%;overflow:hidden;border:1px solid #3c4a5b;border-radius:10px;background:#141c2b;box-shadow:0 12px 38px #0005}
+.map-mount{width:100%;height:100%}.map-canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;user-select:none;pointer-events:none}
+.map-footer{display:flex;justify-content:center;min-height:18px;padding:2px 10px 5px;background:#101925;color:#8393a2;font-size:9px;letter-spacing:.035em}
+.map-outside{fill:#0b111b}.campus-ground{fill:#141c2b;stroke:#3a4a5d;stroke-width:9;stroke-linejoin:round}.campus-ground-texture{opacity:.95}
+.forecourt-zone{fill:#283548;stroke:#0b1220;stroke-width:7}.court-zone{fill:url(#courtTexture);stroke:#0b1220;stroke-width:8}.concrete-zone{fill:url(#concreteTexture);stroke:#0b1220;stroke-width:8}
+.garden-zone{fill:#1b5a35;stroke:#718b75;stroke-width:6}.field-zone{fill:url(#grassPattern);stroke:#0b1220;stroke-width:9}.south-drive-zone{fill:#283548;stroke:#0b1220;stroke-width:7}
+.walkway-curb{fill:none;stroke:#0b1220;stroke-linecap:round;stroke-linejoin:round}.walkway-pavers{fill:none;stroke:#33445a;stroke-linecap:round;stroke-linejoin:round}
+.walkway-seam{fill:none;stroke:#8c9aab;stroke-linecap:round;stroke-dasharray:2 19;opacity:.13}
+.building-apron{fill:#0b1220;stroke:#3d4b5f;stroke-width:4}.old-courtyard-floor{fill:url(#concreteTexture);stroke:#0b1220;stroke-width:5}
+.courtyard-inner{fill:#728b62;stroke:#9bb18e;stroke-width:3;opacity:.24}.courtyard-plant{fill:#367b46;stroke:#87ad70;stroke-width:1.5}.courtyard-joint{stroke:#596b73;stroke-width:1.2;opacity:.44}
+.roof-shadow{fill:#030712;stroke:#090f19;stroke-width:3;filter:url(#shadow)}.roof-heritage{fill:url(#roofTiles);stroke:#552720;stroke-width:5}
+.roof-hip{fill:none;stroke:#692f2a;stroke-width:3;opacity:.7}.roof-ridge{fill:none;stroke:#d07a5e;stroke-width:4;stroke-linecap:round;opacity:.9}
+.roof-texture{fill:none;stroke:#542b29;stroke-width:1.5;opacity:.62}.roof-wing{filter:url(#shadow)}.building-roof{fill:url(#roofTiles);stroke:#4f2826;stroke-width:5}
+.roof-facets{fill:none;stroke:#6b3029;stroke-width:3;opacity:.7}.roof-light{fill:#1c2e43;stroke:#9ba8b6;stroke-width:3}.solar-panel{fill:#153b5d;stroke:#c1ccd7;stroke-width:3}.solar-cell{stroke:#76a9cb;stroke-width:1.2}
+.roof-modern{fill:url(#roofModernTiles);stroke:#39485a;stroke-width:5}.new-building-roof{fill:url(#roofModernTiles);stroke:#334155;stroke-width:5}
+.new-building-roof-inset{fill:#496075;stroke:#a5b4c4;stroke-width:3}.new-building-atrium{fill:#1f3346;stroke:#94a3b8;stroke-width:4}
+.new-building-roof-line{fill:none;stroke:#a5b4c4;stroke-width:3;opacity:.7}
+.old-academic-block{filter:url(#shadow)}.truck-shadow{fill:#030712;opacity:.55}.truck-body{fill:#ed7a21;stroke:#43261c;stroke-width:2}.bus-blue .truck-body{fill:#168ac4}
+.truck-window{fill:#1e293b;stroke:#a9c1d0;stroke-width:1}.truck-stripe{fill:#fff0c3}.truck-wheel{fill:#0b1220;stroke:#cbd5e1;stroke-width:1}
+.food-stall{filter:url(#shadow)}.stall-counter{fill:#d2a36e;stroke:#51372b;stroke-width:2}.stall-awning{fill:#c94b42;stroke:#552b27;stroke-width:2}
+.stall-front{stroke:#fce8c4;stroke-width:2}.stall-customer-window{fill:#2b3b4e;stroke:#f8fafc;stroke-width:1}
+.puppet-dais{filter:url(#shadow)}.puppet-plinth{fill:#591f27;stroke:#e0b26d;stroke-width:3}.puppet-deck{fill:#9a663c;stroke:#e7c38c;stroke-width:2}
+.puppet-backdrop{fill:#7b2028;stroke:#e4b96e;stroke-width:2}.puppet-stage-front{stroke:#f7d58f;stroke-width:2.4}.puppet-stairs{fill:none;stroke:#dfc49c;stroke-width:2}
+.central-garden{filter:url(#shadow)}.garden-outline{fill:#234f36;stroke:#9aab87;stroke-width:5}.bamboo-garden{fill:url(#grassPattern);stroke:#86aa72;stroke-width:3}
+.wetland-garden{fill:url(#waterTexture);stroke:#7ba69a;stroke-width:3}.garden-divider{stroke:#c5d0a4;stroke-width:3;stroke-dasharray:6 6}
+.tree-shadow{fill:#10251a;opacity:.75}.tree-crown{fill:#2f7b43;stroke:#86b36f;stroke-width:2}.tree-highlight{fill:#79a95c;opacity:.74}
+.wetland-reed{stroke:#c4d5a1;stroke-width:3;stroke-linecap:round}.art-panel-shadow{fill:#10201d}.art-panel{fill:#d9c49c;stroke:#f3dfb5;stroke-width:1.5}
+.artwork{stroke:#293e43;stroke-width:1}.art-0{fill:#e5a14b}.art-1{fill:#d56b62}.art-2{fill:#5b91ad}
+.court-base{fill:#a64b36;stroke:#284b66;stroke-width:8}.court-playing-surface{fill:url(#courtTexture);stroke:#e5d6c0;stroke-width:3}
+.court-boundary,.court-line,.court-line-circle,.court-key{fill:none;stroke:#f6f4e9;stroke-width:3}.court-line-circle{stroke-width:2.5}.court-key{stroke:#f0dbb6;fill:#24577b;fill-opacity:.52}
+.thrift-kiosk{fill:#f3e3c3;stroke:#49362b;stroke-width:1.6}.thrift-kiosk-roof{fill:#a85b40;stroke:#56332c;stroke-width:1}.thrift-kiosk-counter{stroke:#5a4539;stroke-width:1.5}
+.simulation-plaza{filter:url(#shadow)}.cement-plaza{fill:url(#concreteTexture);stroke:#273444;stroke-width:2}.cement-joint{stroke:#576978;stroke-width:1.2;opacity:.55}
+.simulation-booth-shadow{fill:#10151f}.simulation-booth{fill:#405c83;stroke:#a2bbcf;stroke-width:2}.simulation-screen{fill:#101d2d;stroke:#83b8d8;stroke-width:1.2}
+.screen-1{fill:#15273c}.screen-2{fill:#243451}.simulation-counter{stroke:#d7e1e9;stroke-width:2}
+.live-music-stage-shadow{fill:#090e18}.live-music-stage{fill:#342b4b;stroke:#dd9ab5;stroke-width:3}.live-music-deck{fill:#554268;stroke:#e7b2c5;stroke-width:2}
+.music-speaker{fill:#111827;stroke:#b7beca;stroke-width:1.5}.stage-front{stroke:#f7c9d6;stroke-width:2}
+.simulation-path-pad-shadow{fill:#111827}.simulation-path-pad{fill:url(#concreteTexture);stroke:#818cf8;stroke-width:2.2}
+.simulation-pad-joint{stroke:#bdc5d0;stroke-width:1;opacity:.65}
+.yoga-pavilion{filter:url(#shadow)}.pavilion-shadow{fill:#090e18}.pavilion-deck{fill:#9a7857;stroke:#c8b79b;stroke-width:4}
+.pavilion-roof{fill:url(#roofTiles);stroke:#533029;stroke-width:4}.pavilion-roof-detail{stroke:#e6cba2;stroke-width:3}.pavilion-column{fill:#efe8d9;stroke:#6b7280;stroke-width:1.4}
+.registration-approach{stroke:#c7bca7;stroke-width:14;stroke-linecap:square}.registration-threshold{stroke:#e8d3ad;stroke-width:4}
+.football-field{filter:url(#shadow)}.field-apron{fill:#0b1220}.field-turf{fill:url(#fieldStripes);stroke:#d0dfca;stroke-width:3}
+.field-stripe-light{fill:#3ca153;opacity:.35}.field-stripe-dark{fill:#2f8f46;opacity:.36}
+.field-boundary,.field-line,.field-line-box{fill:none;stroke:#ecf4e9;stroke-width:3}.field-line-box{stroke-width:2.5}.field-centre-spot{fill:#eff7ec;stroke:#f8fafc;stroke-width:1}
+.mime-podium{filter:url(#shadow)}.mime-stage-shadow{fill:#0b1020;opacity:.7}.mime-stage-base{fill:#3f3156;stroke:#9f88bd;stroke-width:3}
+.mime-stage-deck{fill:#5c426f;stroke:#dfc5f3;stroke-width:3}.mime-stage-backdrop{fill:#251a37;stroke:#d2b3eb;stroke-width:2}
+.mime-stage-performance-area{fill:#302346;stroke:#8c6cab;stroke-width:2}.mime-stage-front{stroke:#e2cbf4;stroke-width:3}
+.mime-stage-stairs{fill:#9b85ad;stroke:#e4d9ef;stroke-width:2}.mime-stage-wing{fill:#222033;stroke:#c4b5fd;stroke-width:1.4}
+.stage-light{fill:#fde68a;stroke:#c4b5fd;stroke-width:1}.south-drive{fill:#283548;stroke:#0b1220;stroke-width:6}.parking-divider{stroke:#a8b4c0;stroke-width:2;opacity:.4}
+.gate-pillar{fill:#48586b;stroke:#d6b779;stroke-width:3}.gate-cap{fill:#c3a16c;stroke:#ead2a4;stroke-width:1.2}.gate-opening{stroke:#fbbf24;stroke-width:4;stroke-dasharray:5 6}
+.perimeter-wall path{fill:none;stroke:#64748b;stroke-width:12;stroke-linejoin:round;stroke-linecap:square}
+.north-arrow path{fill:none;stroke:#dbe5dc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.north-arrow text{fill:#dbe5dc;font:800 16px 'DM Sans',sans-serif;text-anchor:middle}
+.future-point{pointer-events:none;filter:url(#shadow)}.future-point-halo{fill:var(--point-color);fill-opacity:.18;stroke:var(--point-color);stroke-width:3}
+.future-point-core{fill:var(--point-color);stroke:#fff;stroke-width:3}.future-point-label rect{fill:#f8fafc;stroke:var(--point-color);stroke-width:2;filter:url(#shadow)}
+.future-point-label text{fill:#17231d;font:800 18px 'DM Sans',sans-serif}
+@media(max-width:650px){.map-header{min-height:50px;padding:6px 10px}.map-logo{width:32px;height:32px;border-radius:10px;font-size:17px}.map-title{font-size:13px}.map-kicker{font-size:9px}.map-status{font-size:9px}.map-main{padding:2px}.map-card{border-radius:4px}.map-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.choice{transition:none}}
-.old-block-central-gate .old-block-gate-frame{fill:#0d1725;stroke:#fbbf24;stroke-width:5;stroke-linejoin:round}
-.old-block-central-gate .old-block-gate-leaf{fill:none;stroke:#f8fafc;stroke-width:3.5;stroke-linecap:round}
-.old-block-central-gate .old-block-gate-label{fill:#fff;font:900 15px 'DM Sans',sans-serif;letter-spacing:.8px;paint-order:stroke;stroke:#0d1725;stroke-width:5px;stroke-linejoin:round}
-
-.secondary-gate-closed .secondary-gate-wall{fill:none;stroke:#e8d4c2;stroke-width:12;stroke-linecap:square}
-.secondary-gate-closed .secondary-gate-cross{fill:none;stroke:#ef4444;stroke-width:5;stroke-linecap:round}
-.secondary-gate-closed .secondary-gate-label{fill:#fecaca;font:900 13px 'DM Sans',sans-serif;letter-spacing:1px;paint-order:stroke;stroke:#111827;stroke-width:4px;stroke-linejoin:round}
-.old-block-central-gate .old-block-gate-frame{fill:#0d1725;stroke:#fbbf24;stroke-width:5;stroke-linejoin:round}
-.old-block-central-gate .old-block-gate-leaf{fill:none;stroke:#f8fafc;stroke-width:3.5;stroke-linecap:round}
-.old-block-central-gate .old-block-gate-label{fill:#fff;font:900 14px 'DM Sans',sans-serif;letter-spacing:.7px;paint-order:stroke;stroke:#0d1725;stroke-width:5px;stroke-linejoin:round}

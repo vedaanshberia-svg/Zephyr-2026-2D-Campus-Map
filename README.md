@@ -1,39 +1,49 @@
-# Zephyr 2026 — Fixed 2D Campus Maps
+# Zephyr 2026 — Overhead Campus Base Map
 
-A standalone, static top-down campus map with separate Green, Red and Blue routes.
-
-## URLs
+Three separate pages use the same static top-down campus base:
 
 - Landing page: `/`
-- Green map: `/group-a/`
-- Red map: `/group-b/`
-- Blue map: `/group-c/`
+- Green view: `/group-a/`
+- Red view: `/group-b/`
+- Blue view: `/group-c/`
 
-## Shared Green and Red route
+## Geometry source
 
-Green and Red now follow the **exact same ordered walkway and destination sequence**. Only the route colour and animated pointer colour differ: Green uses `#16A34A`; Red uses `#DC2626`.
+Building footprints, campus zones, court, football field, Yoga Pavilion, garden and physical walkway positions use the 1980 × 900 coordinate plane from `vedaanshberia-svg/Map-of-School/src/data/campusGeometry.ts`. The podium and venue footprints were cross-checked against `src/scene/buildCampusWorld.ts`.
 
-1. Main Gate → right-side campus path → Yoga Pavilion Registration Desk
-2. Through the Yoga Pavilion → right turn → left across the garden connector → Art Gallery Walk
-3. Thrift Store → Live Music → Simulation Area
-4. Enter the Old Academic Block through its central main gate → Food Court
-5. Exit through the same central gate → Mime Show on the Football Field
-6. Return through that same central gate → Puppet Show inside the Old Academic Block
-7. Exit through the central main gate → New Building Registration
-8. Follow the south-side path to the Dispersal Area beside the Main Gate approach
+This is an overhead-style static basemap. It has no group navigation routes, animated pointers, route arrows, GPS, pan, zoom or drag controls. Physical paved campus paths remain visible; no route is highlighted.
 
-The Mime Show is outside the Old Academic Block and the Puppet Show is inside it. Therefore, the route leaves and re-enters the Old Academic Block using the **central main gate only**. The secondary east-side gate remains visibly closed and is not included in the pedestrian graph.
+## Venue placement
 
-The New Building Registration and entrance-side Dispersal Area are both displayed as stops on the shared Green/Red route. The separate Red Registration Desk detour and Red-only dispersal location are not used on these maps.
+- Puppet Show: its own elevated courtyard dais in the Old Academic Block at `[405, 435]`.
+- Mime Show: a separate raised stage on the Football Field at `[1659, 527]`.
+- Simulation Area: main gray-plaza site at `[690, 456]`, plus the second pad on the Old–New Academic Block pathway at `[480, 542]`.
+- Food Stalls: Old Block courtyard at `[380, 290]`.
+- Live Music: gray plaza east side at `[875, 456]`.
+- Art Gallery Walk: Yoga Pavilion right-side path at `[1446, 446]`; physical art panels remain in the Bamboo Garden.
+- Yoga Pavilion Registration Desk: pavilion centre `[1368, 452]`; approach comes from the middle of its south edge at `[1368, 518]`.
 
-## Other map locations and animation
+The Old Academic Block is drawn without the incorrect extra east-side entry, artificial exit, or central-gate signage. The main campus gate on the east campus boundary remains.
 
-- The Art Gallery Walk marker remains on the Yoga Pavilion's right-side path, and the route continues left through the garden connector.
-- The VR Room marker remains at the bottom-right corner inside the Old Academic Block.
-- A decorative pointer and three small arrows move continuously along each route. They are not GPS or live-person tracking.
-- The map is fixed, flat 2D, with no drag, pan, zoom, 3D camera or timing logic.
-- Blue retains its separate route and registration behaviour.
+## Future editable point layer
 
-## Automated validation
+`assets/map-data.js` starts with an empty `window.ZEPHYR_CAMPUS_MAP_POINTS` array. An admin/backend can populate it using objects like:
 
-GitHub Actions renders each map 100 times and checks the shared Green/Red waypoint sequence, route connectivity, destination order, central-only Old Academic Block access, registration and dispersal stops, venue coordinates, animation, and removal of GPS and map controls.
+```js
+{ id: 'unique-id', label: 'Venue name', x: 1047, y: 446, color: '#16a34a' }
+```
+
+The renderer exposes `window.renderZephyrCampusPoints(points)` to refresh that layer. No venue pins are hard-coded on the base map.
+
+**VR Room is intentionally not placed yet.** The original 3D geometry and scene files contain no VR Room object or coordinate. Its marker should be added only after its exact position is supplied.
+
+## Netlify publishing
+
+No Netlify deployment is performed by this repository update.
+
+- When Netlify is linked to this GitHub repository and the `main` branch, pushing a commit should trigger the site's configured deploy.
+- For manual drag-and-drop publishing, download the GitHub repository ZIP, extract it, and deploy the extracted site folder containing `index.html`, `assets/`, and the three group folders. Do not upload only the `assets` folder.
+
+## Validation
+
+GitHub Actions checks all three pages, exact source positions for key features, distinct Puppet and Mime stages, the second Simulation Area pad, the centre-line Yoga Pavilion approach, the empty backend point layer, and absence of navigation overlays and map controls.
