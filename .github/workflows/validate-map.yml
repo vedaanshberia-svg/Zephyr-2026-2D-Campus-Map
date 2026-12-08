@@ -20,7 +20,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check assets/map-data.js
-          node --check assets/map.js
+          node --check assets/map.js\n          node --check assets/map-content.js\n          node --check assets/editor.js
       - name: Verify overhead campus base and all three pages
         run: node tests/verify-routes.mjs
       - name: Verify required static map assets
@@ -28,7 +28,7 @@ jobs:
           test -s index.html
           test -s assets/map.css
           test -s assets/map.js
-          test -s assets/map-data.js
+          test -s assets/map-data.js\n          test -s assets/map-content.js\n          test -s assets/map-content.json\n          test -s assets/editor.js\n          test -s assets/editor.css\n          test -s editor/index.html
           test -s group-a/index.html
           test -s group-b/index.html
           test -s group-c/index.html
