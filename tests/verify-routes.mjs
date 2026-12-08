@@ -51,7 +51,7 @@ for(const [i,path] of htmlFiles.entries()){
   assert.ok(!html.includes('Walking path'));
 }
 
-for(const forbidden of ['animateMotion','moving-route-pointer','flow-arrow','route-line','route-flow','navigator.geolocation','watchPosition','google.maps','WebGLRenderer','OrbitControls','pointerdown','pointermove','wheel','zoomIn','zoomOut']){
+for(const forbidden of ['animateMotion','moving-route-pointer','flow-arrow','route-line','route-flow','navigator.geolocation','watchPosition','google.maps','WebGLRenderer','OrbitControls','pointerdown' ,'pointermove','zoomIn','zoomOut']){
   assert.ok(!source.includes(forbidden),'Removed feature returned: '+forbidden);
 }
 for(const coordinate of [

@@ -12,7 +12,7 @@
   const pathData=points=>points.map((p,i)=>(i?'L ':'M ')+p[0]+' '+p[1]).join(' ');
   function walkwayMarkup(){
     const court=new Set(['gnB','gnBCourt','thriftEast','thriftEnt','courtW']);
-    const corridor=new Set(['courtW','Aent','cementN','oldRightAve','simPathway','oldFrontAve']);
+    const corridor=new Set(['cementN','oldRightAve','simPathway','oldFrontAve']);
     const field=new Set(['pitchE','pitchNE','pitchN','pitchNW','pitchW','pitchSW','artNE','s1','pitchSE']);
     return data.walkwayEdges.map(([a,b])=>{
       const p=node(a),q=node(b); if(!p||!q)return '';
@@ -145,8 +145,9 @@
     return s;
   }
   function mainGate(){
-    return '<g class="main-gate">'+rect(1910,500,30,84,'gate-pillar')+rect(1903,492,44,9,'gate-cap')+
-      rect(1907,584,36,8,'gate-cap')+'<path class="gate-opening" d="M 1925 495 V 589"/></g>';
+    return '<g class="main-gate">'+rect(1918,484,14,22,'gate-pillar')+rect(1918,578,14,22,'gate-pillar')+
+      rect(1913,480,24,7,'gate-cap')+rect(1913,589,24,7,'gate-cap')+
+      '<path class="gate-opening" d="M 1925 495 V 589"/></g>';
   }
 
   const boundary=pathData(data.boundary)+' Z';
