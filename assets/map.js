@@ -82,22 +82,37 @@
     let s='<g class="thrift-court">'+rect(596,175,372,160,'court-base')+rect(604,181,356,148,'court-playing-surface')+
       rect(610,187,344,136,'court-boundary')+line(782,187,782,323,'court-line')+circle(782,255,31,'court-line-circle')+
       rect(610,212,64,86,'court-key')+rect(890,212,64,86,'court-key');
-    for(let i=0;i<7;i++){const x=630+i*46;s+=rect(x,190,34,19,'thrift-kiosk')+rect(x+2,187,30,6,'thrift-kiosk-roof')+line(x+4,210,x+30,210,'thrift-kiosk-counter');}
+    // Four thrift canopies use source 3D booth offsets inside the Basketball Court.
+    data.zones.thriftStore.booths.forEach(([x,y])=>{
+      s+=rect(x-15,y-9,30,18,'thrift-kiosk')+rect(x-15,y-11,30,17,'thrift-kiosk-roof')+
+        line(x-12,y+7,x+12,y+7,'thrift-kiosk-counter');
+    });
     return s+'</g>';
   }
   function simulationPlaza(){
     let s='<g class="simulation-plaza">'+rect(596,348,372,176,'cement-plaza');
     for(let x=620;x<968;x+=40)s+=line(x,352,x,520,'cement-joint');
     for(let y=388;y<524;y+=40)s+=line(600,y,964,y,'cement-joint');
-    [[647,413],[702,413],[757,413]].forEach(([x,y],i)=>{
-      s+=rect(x-22,y-21,44,42,'simulation-booth-shadow')+rect(x-20,y-19,40,38,'simulation-booth')+
-        rect(x-12,y-12,24,18,'simulation-screen screen-'+i)+line(x-13,y+11,x+13,y+11,'simulation-counter');
+    // Three west-plaza Simulation pods align with the original 3D scene.
+    data.zones.simulation.pods.forEach(([x,y],i)=>{
+      s+=rect(x-18,y-13,36,26,'simulation-booth-shadow')+
+        rect(x-16,y-10,32,20,'simulation-booth')+
+        rect(x-10,y-7,20,10,'simulation-screen screen-'+i)+
+        line(x-12,y+7,x+12,y+7,'simulation-counter');
     });
-    s+=rect(842,425,66,43,'live-music-stage-shadow')+rect(844,423,62,42,'live-music-stage')+
-      rect(849,428,52,22,'live-music-deck')+rect(850,419,9,9,'music-speaker')+
-      rect(891,419,9,9,'music-speaker')+line(859,455,891,455,'stage-front');
-    s+=rect(452,523.5,56,37,'simulation-path-pad-shadow')+rect(454,525,52,34,'simulation-path-pad')+
-      line(458,533,502,533,'simulation-pad-joint')+line(458,545,502,545,'simulation-pad-joint');
+    // Live Music deck is north of its ground marker in the source 3D layout.
+    const lm=data.zones.liveMusic.stageCenter;
+    s+=rect(lm[0]-29,lm[1]-20,58,40,'live-music-stage-shadow')+
+      rect(lm[0]-28,lm[1]-18,56,36,'live-music-stage')+
+      rect(lm[0]-24,lm[1]-14,48,28,'live-music-deck')+
+      rect(lm[0]-25,lm[1]+3,7,12,'music-speaker')+
+      rect(lm[0]+18,lm[1]+3,7,12,'music-speaker')+
+      line(lm[0]-4,lm[1]+12,lm[0]+4,lm[1]+12,'stage-front');
+    // Second Simulation Area pad on the Old–New Academic Block pathway.
+    s+=rect(448.5,520,63,44,'simulation-path-pad-shadow')+
+      rect(452,523.5,56,37,'simulation-path-pad')+
+      line(457,532,503,532,'simulation-pad-joint')+
+      line(457,545,503,545,'simulation-pad-joint');
     return s+'</g>';
   }
   function garden(){
