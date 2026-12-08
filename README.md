@@ -9,31 +9,31 @@ A standalone, static top-down campus map with separate Green, Red and Blue route
 - Red map: `/group-b/`
 - Blue map: `/group-c/`
 
-## Old Academic Block access
+## Shared Green and Red route
 
-The secondary east-side Old Academic Block entrance is **closed**: its gate is visibly blocked, its walkway edges and route nodes have been removed, and it cannot be used by the route planner.
+Green and Red now follow the **exact same ordered walkway and destination sequence**. Only the route colour and animated pointer colour differ: Green uses `#16A34A`; Red uses `#DC2626`.
 
-The only usable Old Academic Block entrance and exit is the **central main gate** at the bottom-centre opening of the building. Routes to Food Stalls and Puppet Show enter through that gate and leave through the same gate.
+1. Main Gate → right-side campus path → Yoga Pavilion Registration Desk
+2. Through the Yoga Pavilion → right turn → left across the garden connector → Art Gallery Walk
+3. Thrift Store → Live Music → Simulation Area
+4. Enter the Old Academic Block through its central main gate → Food Court
+5. Exit through the same central gate → Mime Show on the Football Field
+6. Return through that same central gate → Puppet Show inside the Old Academic Block
+7. Exit through the central main gate → New Building Registration
+8. Follow the south-side path to the Dispersal Area beside the Main Gate approach
 
-The VR Room marker remains at the bottom-right corner inside the Old Academic Block.
+The Mime Show is outside the Old Academic Block and the Puppet Show is inside it. Therefore, the route leaves and re-enters the Old Academic Block using the **central main gate only**. The secondary east-side gate remains visibly closed and is not included in the pedestrian graph.
 
-## Registration and Art Gallery Walk
+The New Building Registration and entrance-side Dispersal Area are both displayed as stops on the shared Green/Red route. The separate Red Registration Desk detour and Red-only dispersal location are not used on these maps.
 
-- **Green:** Main Gate → right-side campus path → Registration Desk at the Yoga Pavilion → short connector between the desk and garden → right turn → Art Gallery Walk → remainder of the Green route.
-- **Red:** Main Gate → right-side campus path → Red Registration Desk → Stage Show → Yoga-side Registration Desk → short garden connector → right turn → Art Gallery Walk → remainder of the Red route.
-- The Art Gallery Walk marker uses the original campus-map position on the Yoga Pavilion's right-side path. The connecting path continues upward and left into the Bamboo Garden.
+## Other map locations and animation
 
-The Red route retains its separate Registration Desk near the Simulation Area; the Yoga-side desk is the later connector used to reach the Art Gallery Walk.
-
-## Other locations and animation
-
-- Food Stalls are in the lower-middle part of the Old Academic Block courtyard.
-- Puppet Show is in the upper-middle part of the Old Academic Block.
-- Mime Show is on the Football Field.
-- A decorative pointer and three small arrows move continuously along each colour route. They are not GPS or live-person tracking.
+- The Art Gallery Walk marker remains on the Yoga Pavilion's right-side path, and the route continues left through the garden connector.
+- The VR Room marker remains at the bottom-right corner inside the Old Academic Block.
+- A decorative pointer and three small arrows move continuously along each route. They are not GPS or live-person tracking.
 - The map is fixed, flat 2D, with no drag, pan, zoom, 3D camera or timing logic.
-- Routes use green `#16A34A`, red `#DC2626`, and blue `#2563EB`.
+- Blue retains its separate route and registration behaviour.
 
 ## Automated validation
 
-GitHub Actions renders each map 100 times and checks the central-only Old Academic Block entry, blocked secondary gate, registration-to-garden turn, route connectivity, venue coordinates, animation, and removal of GPS and map controls.
+GitHub Actions renders each map 100 times and checks the shared Green/Red waypoint sequence, route connectivity, destination order, central-only Old Academic Block access, registration and dispersal stops, venue coordinates, animation, and removal of GPS and map controls.

@@ -48,35 +48,39 @@
     thrift:{name:'Thrift Store',node:'thriftVenue',pin:[782,255],label:[806,229]},
     live:{name:'Live Music',node:'liveMusicVenue',pin:[875,456],label:[900,430]},
     simulation:{name:'Simulation Area',node:'simulationVenue',pin:[690,456],label:[602,430]},
-    food:{name:'Food Stalls',node:'foodStalls',pin:[285,445],label:[307,470]},
+    food:{name:'Food Court',node:'foodStalls',pin:[285,445],label:[307,470]},
     mime:{name:'Mime & Puppet Show',sub:'Mime Show',node:'mimeVenue',pin:[1659,527],label:[1682,500]},
     puppet:{name:'Mime & Puppet Show',sub:'Puppet Show',node:'puppetVenue',pin:[285,215],label:[308,205]},
     mimePuppet:{stops:['puppet','mime']},
     stage:{name:'Stage Show',sub:'Auditorium',node:'stageVenue',pin:[536.5,700],label:[558,666]},
+    newBuildingRegistration:{name:'New Building Registration',sub:'Registration Desk',node:'newCorner',pin:[674,665],label:[698,640]},
     gateDispersal:{name:'Dispersal Area',node:'fc',pin:[1865,542],label:[1680,584]},
     redDispersal:{name:'Dispersal Area',node:'redDispersalVenue',pin:[1020,760],label:[1044,784]}
   };
 
+  const greenRedRoutePlan = [
+    'gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration',
+    'regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth','artWalk','gnB','gnBCourt','thriftEast','thriftEnt','thriftVenue',
+    'thriftEnt','thriftEast','liveMusicMid','liveMusicVenue','liveMusicMid','cementBridge','simMid','simulationVenue',
+    'simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','foodAccess','foodStalls',
+    'foodAccess','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue',
+    'pitchE','pitchNE','pitchN','pitchNW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','oldYardCenter','puppetAccess','puppetVenue',
+    'puppetAccess','oldYardCenter','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve','newDrop','newCorner','southCorner','s2','pitchSE','pitchE','fc'
+  ];
+
+  // Green and Red share every waypoint; only the page's route colour and pointer styling differ.
   const groups = {
     green:{
       entryNode:'gate',
       registration:{node:'yogaRegistration',pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:''},
-      sequence:['art','thrift','live','simulation','food','mimePuppet','stage','gateDispersal'],
-      routePlan:[
-        'gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','regGardenConnector','yogaRegistration',
-        'regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth','artWalk','gnB','gnBCourt','thriftEast','thriftEnt','thriftVenue','thriftEnt','thriftEast','liveMusicMid','liveMusicVenue','liveMusicMid','cementBridge','simMid','simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','foodAccess','foodStalls','foodAccess','oldBlockCourtyardSouth','oldYardCenter','puppetAccess','puppetVenue','puppetAccess','oldYardCenter','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve',
-        'newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue','pitchE','pitchSE','pitchSW','pitchW','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','newCorner','Gent','stageVenue','Gent','newCorner','southCorner','s2','pitchSE','pitchE','fc'
-      ]
+      sequence:['art','thrift','live','simulation','food','mimePuppet','newBuildingRegistration','gateDispersal'],
+      routePlan:greenRedRoutePlan
     },
     red:{
       entryNode:'gate',
-      registration:{node:'regRed',pin:[560,542],label:[582,574],name:'Registration Desk',sub:'AB 2 Lobby'},
-      sequence:['stage','art','thrift','live','simulation','food','mimePuppet','redDispersal'],
-      routePlan:[
-        'gate','fc','pitchE','pitchNE','pitchN','pitchNW','artNE','yogaRightNorth','yogaRightMid','yogaRightSouth','postFieldSouth','gsBC','Cent','newDrop','regRed','newDrop','newCorner','Gent','stageVenue','Gent','newCorner','newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','yogaRightMid','regGardenConnector','yogaRegistration',
-        'regGardenConnector','yogaRightMid','yogaRightNorth','bambooRightNorth','artWalk','artGardenNorth','artWalk','gnB','gnBCourt','thriftEast','thriftEnt','thriftVenue','thriftEnt','thriftEast','liveMusicMid','liveMusicVenue','liveMusicMid','cementBridge','simMid','simulationVenue','simMid','cementN','oldRightAve','oldBlockCentralWalkway','oldBlockCentralGate','oldBlockInteriorWalkway','oldBlockCourtyardSouth','foodAccess','foodStalls','foodAccess','oldBlockCourtyardSouth','oldYardCenter','puppetAccess','puppetVenue','puppetAccess','oldYardCenter','oldBlockCourtyardSouth','oldBlockInteriorWalkway','oldBlockCentralGate','oldBlockCentralWalkway','oldRightAve',
-        'newDrop','Cent','gsBC','postFieldSouth','yogaRightSouth','pitchW','pitchNW','pitchN','pitchNE','pitchE','mimeVenue','pitchE','pitchSE','s2','redDispersalVenue'
-      ]
+      registration:{node:'yogaRegistration',pin:[1368,452],label:[1190,510],name:'Registration Desk',sub:''},
+      sequence:['art','thrift','live','simulation','food','mimePuppet','newBuildingRegistration','gateDispersal'],
+      routePlan:greenRedRoutePlan
     },
     blue:{
       entryNode:'gate',
@@ -177,7 +181,7 @@
     const labelHeight=sub?54:36;
     const labelClass=isRegistration?'pin-label-bg registration-label-bg':'pin-label-bg';
     const pinClass=isVr?'place-pin vr-pin':'place-pin';
-    const icon=isVr?'V':isRegistration?'R':name==='Main Gate'?'G':name==='Thrift Store'?'T':name==='Live Music'?'♫':name==='Simulation Area'?'S':name==='Food Stalls'?'F':name==='Mime & Puppet Show'?'M':name==='Mime Show'?'M':name==='Puppet Show'?'P':name==='Stage Show'?'S':name==='Art Gallery Walk'?'A':'D';
+    const icon=isVr?'V':isRegistration?'R':name==='Main Gate'?'G':name==='Thrift Store'?'T':name==='Live Music'?'♫':name==='Simulation Area'?'S':(name==='Food Court'||name==='Food Stalls')?'F':name==='Mime & Puppet Show'?'M':name==='Mime Show'?'M':name==='Puppet Show'?'P':name==='Stage Show'?'S':name==='Art Gallery Walk'?'A':'D';
     return '<g class="'+pinClass+'" transform="translate('+x+' '+y+')">'+
       '<circle class="pin-halo" r="28"/><circle class="pin-core" r="19"/><text class="pin-icon" y="1">'+icon+'</text>'+
       '<g transform="translate('+(labelPoint[0]-x)+' '+(labelPoint[1]-y)+')">'+
@@ -206,15 +210,13 @@
   const registrationPin=pinMarkup(settings.registration.name,settings.registration.pin[0],settings.registration.pin[1],settings.registration.label,settings.registration.sub,true,false);
   const gatePin='<g class="main-gate-origin"><circle class="gate-origin-halo" cx="1925" cy="542" r="26"/><circle class="gate-origin-core" cx="1925" cy="542" r="14"/><text x="1870" y="615" class="gate-origin-label">MAIN GATE</text></g>';
   const venuePins=Object.keys(places).filter(id=>route.visitedStops.includes(id) && id!=='mimePuppet').map(id=>{
-    const p=places[id];return pinMarkup(p.name,p.pin[0],p.pin[1],p.label,p.sub||'',false,false);
+    const p=places[id];return pinMarkup(p.name,p.pin[0],p.pin[1],p.label,p.sub||'',id==='newBuildingRegistration',false);
   }).join('');
   const mimePuppetPins=route.visitedStops.includes('mimePuppet')
     ? pinMarkup(places.mime.name,places.mime.pin[0],places.mime.pin[1],places.mime.label,places.mime.sub,false,false)
       + pinMarkup(places.puppet.name,places.puppet.pin[0],places.puppet.pin[1],places.puppet.label,places.puppet.sub,false,false)
     : '';
-  const yogaRegistrationPassPin=routeMode==='red'
-    ? pinMarkup('Registration Desk',1368,452,[1190,510],'',false,false)
-    : '';
+  const yogaRegistrationPassPin='';
   // VR Room is at the bottom-right corner inside the Old Academic Block.
   const vrPin=pinMarkup('VR Room',480,460,[310,478],'',false,true);
   const oldBlockCentralGateMarkup='<g class="old-block-central-gate"><path d="M378 485V461H432V485" class="old-block-gate-frame"/><path d="M389 485V467M421 485V467" class="old-block-gate-leaf"/><text x="337" y="512" class="old-block-gate-label">CENTRAL MAIN ENTRY</text></g>';
