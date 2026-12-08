@@ -1,0 +1,68 @@
+html,body{min-height:100%;height:100%}
+.editor-page{display:flex;flex-direction:column;overflow:hidden;background:#0c1420}
+.editor-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;border-bottom:1px solid #344155;background:#162333;min-height:66px}
+.editor-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.editor-back{display:grid;place-items:center;width:36px;height:36px;border:1px solid #46566b;border-radius:11px;background:#25364b;color:#f8fafc;font-size:22px}
+.editor-eyebrow{margin:0 0 2px;color:#9eafbf;font-size:9px;font-weight:800;letter-spacing:.17em}
+.editor-brand h1{margin:0;color:#f8fafc;font:800 18px 'Plus Jakarta Sans',sans-serif}
+.editor-header-actions{display:flex;align-items:center;gap:9px}
+.editor-count{color:#aebdcb;font-size:12px;white-space:nowrap}
+.editor-button,.editor-tool{border:1px solid #43536a;border-radius:9px;background:#243449;color:#e8eef5;padding:9px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.editor-button:disabled{opacity:.4;cursor:not-allowed}
+.editor-button-primary{background:#e2e8f0;border-color:#e2e8f0;color:#152131}
+.editor-button-muted:hover,.editor-tool:hover{background:#30445d}
+.editor-button-danger{border-color:#84424c;background:#3d2631;color:#ffdce1}
+.editor-button-danger:hover{background:#552b38}
+.editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:12px;flex:1;min-height:0;padding:12px}
+.editor-stage-panel{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}
+.editor-toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.editor-tool{padding:9px 11px}
+.editor-tool.is-active{background:#dbeafe;color:#152c4c;border-color:#bfdbfe}
+.editor-tool-finish{background:#174c33;border-color:#2b8052;color:#dcfce7}
+.editor-hint{padding:8px 11px;border:1px solid #35475c;border-radius:8px;background:#172638;color:#b9c6d2;font-size:12px;line-height:1.4}
+.editor-map-card{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #39495e;border-radius:10px;background:#141c2b;box-shadow:0 12px 32px #0004}
+.editor-map-card .map-mount{width:100%;height:100%}
+.editor-page .map-canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.editor-page .map-content-layer [data-object-id]{cursor:move}
+.editor-page .map-content-path{pointer-events:stroke;cursor:move}
+.editor-page .map-content-marker-core,.editor-page .map-content-marker-halo,.editor-page .map-content-label-bg,.editor-page .map-content-label,.editor-page .map-content-marker-icon,.editor-page .map-content-image{pointer-events:all}
+.editor-page .map-content-image{cursor:move}
+.editor-page .is-drawing-path{cursor:crosshair}
+.editor-page .is-placing-image{cursor:copy}
+.editor-statusbar{display:flex;justify-content:space-between;gap:12px;min-height:23px;color:#aab8c5;font-size:11px}
+.editor-statusbar .is-error{color:#fecaca}
+.editor-coordinates{color:#718397;white-space:nowrap}
+.editor-sidebar{width:326px;min-height:0;overflow:auto;border:1px solid #344459;border-radius:10px;background:#152233}
+.editor-section{padding:14px;border-bottom:1px solid #334155}
+.editor-section:last-child{border-bottom:0}
+.editor-section h2{margin:0 0 12px;color:#f1f5f9;font:800 13px 'Plus Jakarta Sans',sans-serif}
+.editor-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.editor-section-title h2{margin-bottom:10px}
+.editor-section-title span{color:#a5b4c4;font-size:10px}
+.editor-label{display:block;margin:10px 0 5px;color:#aab9c8;font-size:11px;font-weight:700}
+.editor-input{width:100%;min-width:0;border:1px solid #465a70;border-radius:8px;background:#0d1927;color:#f8fafc;padding:9px 10px;font:500 12px 'DM Sans',sans-serif}
+.editor-input:focus{outline:2px solid #60a5fa;outline-offset:1px}
+.editor-input:disabled,.editor-color:disabled{opacity:.45}
+.editor-color{width:100%;height:38px;padding:4px;border:1px solid #465a70;border-radius:8px;background:#0d1927}
+.editor-fields-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editor-help{margin:10px 0 0;color:#92a3b4;font-size:11px;line-height:1.55}
+.editor-help strong{color:#e2e8f0}
+.editor-check{display:flex;align-items:center;gap:8px;margin:14px 0;color:#c5d1dc;font-size:11px}
+.editor-action-row,.editor-file-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.editor-full-button{width:100%;margin-top:9px}
+.editor-note p{margin:7px 0;color:#9eafbf;font-size:11px;line-height:1.45}
+.editor-note strong{color:#e2e8f0}
+.editor-handle{fill:#fff;stroke:#0f172a;stroke-width:3;cursor:grab;pointer-events:all}
+.editor-resize-handle{fill:#fbbf24;stroke:#172033;cursor:nwse-resize}
+@media(max-width:900px){.editor-layout{grid-template-columns:minmax(0,1fr) 280px}.editor-sidebar{width:280px}}
+@media(max-width:700px){
+ .editor-page{height:auto;min-height:100%;overflow:auto}
+ .editor-header{align-items:flex-start;flex-wrap:wrap;padding:9px 11px}
+ .editor-header-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
+ .editor-layout{display:flex;flex-direction:column;padding:8px}
+ .editor-stage-panel{height:65vh;min-height:420px}
+ .editor-sidebar{width:100%;overflow:visible}
+ .editor-toolbar{gap:5px}
+ .editor-tool{padding:8px;font-size:11px}
+ .editor-statusbar{font-size:10px}
+}
