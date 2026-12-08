@@ -47,3 +47,21 @@ No Netlify deployment is performed by this repository update.
 ## Validation
 
 GitHub Actions checks all three pages, exact source positions for key features, distinct Puppet and Mime stages, the second Simulation Area pad, the centre-line Yoga Pavilion approach, the empty backend point layer, and absence of navigation overlays and map controls.
+
+
+## Visual editor (no coding required)
+
+Open `/editor/` on the deployed site, or choose **Open Visual Campus Editor** on the home page.
+
+- **Draw path:** choose Draw path, click the points and bends, then choose Finish path. Select the path later to move the entire line or drag the round points to reshape it.
+- **Add marker:** enter its name, choose a colour and optional short icon, choose Add marker, and click the map. Select the marker later to change its text, colour and size.
+- **Upload picture:** choose Upload picture and select a PNG, JPG or WebP file. Click the map to place it, drag it to move, use the corner handle to resize, and edit its rotation and label.
+- **Duplicate / delete:** select an object and use its controls in the side panel.
+- **Save draft:** stores the editing draft in this browser on this device.
+- **Import / Export:** export downloads `map-content.json`; import that file to continue editing on another browser or device.
+
+## How changes reach the public maps
+
+The three visitor pages load the shared `assets/map-content.json` file. The editor's Save Draft button is browser-local; it does **not** silently write to GitHub or Netlify. To publish edits to all visitors, export `map-content.json` and replace `assets/map-content.json` in this repository, then allow the connected Netlify site to deploy. You can also send the exported file to the project maintainer to commit for you.
+
+This version is a static visual editor, not a multi-user server database. The editor URL is not password-protected, so do not treat it as a private administrator login or upload confidential information. A shared online backend with sign-in and server-side saving requires a database and authentication service.
