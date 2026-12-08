@@ -73,3 +73,14 @@ a{color:inherit;text-decoration:none}
 .future-point-label text{fill:#17231d;font:800 18px 'DM Sans',sans-serif}
 @media(max-width:650px){.map-header{min-height:50px;padding:6px 10px}.map-logo{width:32px;height:32px;border-radius:10px;font-size:17px}.map-title{font-size:13px}.map-kicker{font-size:9px}.map-status{font-size:9px}.map-main{padding:2px}.map-card{border-radius:4px}.map-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.choice{transition:none}}
+
+/* Shared editable path, label, marker and picture overlays. */
+.map-content-path{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.96}
+.map-content-path-label{fill:#f8fafc;font:800 18px 'DM Sans',sans-serif;paint-order:stroke;stroke:#172033;stroke-width:4px;stroke-linejoin:round}
+.map-content-marker-halo{fill-opacity:.2;stroke:#fff;stroke-opacity:.7;stroke-width:2}
+.map-content-marker-core{stroke:#fff;stroke-width:3}
+.map-content-marker-icon{fill:#fff;font:900 15px 'DM Sans',sans-serif;text-anchor:middle;pointer-events:none}
+.map-content-label-bg{fill:#f8fafc;stroke:#334155;stroke-width:2;filter:url(#shadow)}
+.map-content-label{fill:#172033;font:800 18px 'DM Sans',sans-serif}
+.map-content-image{overflow:visible}
+.map-content-image-label{fill:#f8fafc;font:800 18px 'DM Sans',sans-serif;text-anchor:middle;paint-order:stroke;stroke:#172033;stroke-width:4px;stroke-linejoin:round}
