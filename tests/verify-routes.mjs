@@ -58,7 +58,10 @@ for(const coordinate of [
   'mimeStage:{center:[1659,527],w:70,h:128,facing:\'east\'}',
   'puppetDais:{center:[405,435],w:50,h:32}',
   'simulationPathway:{center:[480,542],w:56,h:37}',
-  'foodStalls:{center:[380,290]}','liveMusic:{center:[875,456]}','simulation:{center:[690,456]}',
+  'foodStalls:{center:[380,290],booths:[[358,259],[395,259],[358,321],[395,321]]}',
+  'thriftStore:{center:[834.2,246.3],booths:[[712,217],[759,217],[805,217],[852,217]]}',
+  'liveMusic:{center:[875,456],stageCenter:[875,411.4]}',
+  'simulation:{center:[690,456],pods:[[635,411.4],[690,411.4],[745,411.4]]}',
   'registrationDesk:{center:[1368,452],entry:[1368,518]}','artGalleryWalk:{center:[1446,446]}'
 ])assert.ok(dataSource.includes(coordinate),'Source coordinate missing: '+coordinate);
 assert.ok(dataSource.includes('boundary:[[15,145],[1925,145],[1925,835],[375,835],[375,575],[15,575]]'));

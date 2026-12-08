@@ -56,16 +56,20 @@
       rect(-17,7,34,4,'truck-stripe')+circle(-13,10,4,'truck-wheel')+circle(14,10,4,'truck-wheel')+'</g>';
   }
   function foodStall(x,y,index){
-    return '<g class="food-stall" transform="translate('+x+' '+y+')">'+rect(-15,-8,30,17,'stall-counter')+
-      rect(-17,-11,34,6,'stall-awning','fill="'+['#c94b42','#e1a83e','#459b66','#3288ba'][index%4]+'"')+
-      line(-13,-4,13,-4,'stall-front')+rect(-4,-2,8,11,'stall-customer-window')+'</g>';
+    const roofs=['#c94b42','#e1a83e','#459b66','#3288ba'];
+    return '<g class="food-stall" transform="translate('+x+' '+y+')">'+
+      rect(-13,-8,26,16,'stall-counter')+
+      rect(-14,-10,28,21,'stall-awning','fill="'+roofs[index%roofs.length]+'"')+
+      rect(-6,-4,12,8,'stall-customer-window')+'</g>';
   }
+
   function puppetDais(x,y){
-    return '<g class="puppet-dais" transform="translate('+x+' '+y+')">'+rect(-28,-18,56,36,'puppet-plinth')+
-      rect(-25,-17,50,29,'puppet-deck')+rect(-22,-15,44,5,'puppet-backdrop')+
-      line(-22,-8,22,-8,'puppet-stage-front')+
-      '<path class="puppet-stairs" d="M -13 12 H 13 M -10 16 H 10 M -7 20 H 7"/></g>';
+    return '<g class="puppet-dais" transform="translate('+x+' '+y+')">'+
+      rect(-25,-16,50,32,'puppet-plinth')+rect(-23,-15,46,27,'puppet-deck')+
+      rect(-21,-13,42,4,'puppet-backdrop')+line(-21,-7,21,-7,'puppet-stage-front')+
+      '<path class="puppet-stairs" d="M -12 10 H 12 M -9 14 H 9 M -6 18 H 6"/></g>';
   }
+
   function oldAcademicBlock(){
     const b=data.buildings.oldAcademic,c=b.courtyard; let s='<g class="old-academic-block">';
     s+=rect(b.x-5,b.y-5,b.w+10,b.h+11,'building-apron')+rect(c.x,c.y,c.w,c.h,'old-courtyard-floor');
