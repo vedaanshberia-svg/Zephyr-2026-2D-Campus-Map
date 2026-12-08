@@ -104,7 +104,7 @@
     $('itemRotationRow').hidden = item.type !== 'image';
   }
 
-  function render() {
+  function render(persist = true) {
     const drawItems = items.slice();
     if (mode === 'path' && draftPoints.length) {
       drawItems.push({
