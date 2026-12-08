@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101925">
+<title>Zephyr 2026 — Visual Map Editor</title>
+<link rel="stylesheet" href="../assets/map.css">
+<link rel="stylesheet" href="../assets/editor.css">
+</head>
+<body class="editor-page">
+<header class="editor-header">
+  <div class="editor-brand">
+    <a id="mapBack" class="editor-back" href="../" aria-label="Back to map home">←</a>
+    <div><p class="editor-eyebrow">ZEPHYR 2026</p><h1>Visual Campus Editor</h1></div>
+  </div>
+  <div class="editor-header-actions">
+    <span id="itemCount" class="editor-count">0 items</span>
+    <button id="saveDraft" class="editor-button editor-button-muted">Save draft</button>
+    <button id="exportJson" class="editor-button editor-button-primary">Export map file</button>
+  </div>
+</header>
+<main class="editor-layout">
+  <section class="editor-stage-panel">
+    <div class="editor-toolbar">
+      <button class="editor-tool is-active" data-tool="select">↖ Select / Move</button>
+      <button class="editor-tool" data-tool="path">⌁ Draw path</button>
+      <button class="editor-tool" data-tool="marker">● Add marker</button>
+      <button class="editor-tool" data-tool="image">▧ Upload picture</button>
+      <button id="finishPath" class="editor-tool editor-tool-finish" hidden>Finish path</button>
+      <button id="cancelPath" class="editor-tool" hidden>Cancel</button>
+    </div>
+    <div class="editor-hint" id="toolHint">Select an item to edit it, or drag it to a new position. Drag path points to reshape a path.</div>
+    <div class="editor-map-card">
+      <div id="mapMount" class="map-mount" data-content="../assets/map-content.json"></div>
+    </div>
+    <div class="editor-statusbar">
+      <span id="editorStatus">Loading the campus map…</span>
+      <span class="editor-coordinates">Map workspace · 1980 × 900</span>
+    </div>
+  </section>
+  <aside class="editor-sidebar">
+    <section class="editor-section">
+      <h2>Create a new item</h2>
+      <label class="editor-label" for="newItemName">Name / label</label>
+      <input id="newItemName" class="editor-input" value="New item" maxlength="100" placeholder="Write the marker or path name">
+      <div class="editor-fields-two">
+        <div><label class="editor-label" for="newColor">Colour</label><input id="newColor" class="editor-color" type="color" value="#16a34a"></div>
+        <div><label class="editor-label" for="newSize">Marker / path size</label><input id="newSize" class="editor-input" type="number" min="1" max="80" value="9"></div>
+      </div>
+      <label class="editor-label" for="newIcon">Marker icon (optional)</label>
+      <input id="newIcon" class="editor-input" maxlength="4" placeholder="e.g. P, F, ★">
+      <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <p class="editor-help">Choose a tool above, then click the map to place it. For a path, click each bend and finish the path.</p>
+    </section>
+
+    <section class="editor-section editor-properties">
+      <div class="editor-section-title"><h2>Selected item</h2><span id="selectedKind">Nothing selected</span></div>
+      <p id="noSelection" class="editor-help">Select a marker, path or picture on the map to change its name, colour, size or position.</p>
+      <div id="selectedProperties" hidden>
+        <label class="editor-label" for="itemName">Name / label</label>
+        <input id="itemName" class="editor-input" maxlength="100">
+        <div class="editor-fields-two">
+          <div><label class="editor-label" for="itemColor">Colour</label><input id="itemColor" class="editor-color" type="color"></div>
+          <div id="itemSizeRow"><label class="editor-label" for="itemSize">Size / path width</label><input id="itemSize" class="editor-input" type="number" min="1" max="80"></div>
+        </div>
+        <div id="itemDimensions" class="editor-fields-two" hidden>
+          <div><label class="editor-label" for="itemWidth">Picture width</label><input id="itemWidth" class="editor-input" type="number" min="12" max="1200"></div>
+          <div><label class="editor-label" for="itemHeight">Picture height</label><input id="itemHeight" class="editor-input" type="number" min="12" max="1200"></div>
+        </div>
+        <div id="itemRotationRow" hidden>
+          <label class="editor-label" for="itemRotation">Picture rotation (degrees)</label>
+          <input id="itemRotation" class="editor-input" type="number" min="-360" max="360">
+        </div>
+        <label class="editor-check"><input id="itemShowLabel" type="checkbox" checked> Show text label</label>
+        <div class="editor-action-row">
+          <button id="duplicateItem" class="editor-button editor-button-muted" disabled>Duplicate</button>
+          <button id="deleteItem" class="editor-button editor-button-danger" disabled>Delete</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor-section">
+      <h2>Project files</h2>
+      <div class="editor-file-actions">
+        <button id="importJsonButton" class="editor-button editor-button-muted">Import map file</button>
+        <button id="loadPublished" class="editor-button editor-button-muted">Reload published layout</button>
+        <input id="importJson" type="file" accept="application/json,.json" hidden>
+      </div>
+      <button id="clearDraft" class="editor-button editor-button-danger editor-full-button">Clear all local items</button>
+      <p class="editor-help">Export creates <strong>map-content.json</strong>. Replacing the public file in GitHub publishes your paths, labels, markers and pictures on all three map pages.</p>
+    </section>
+
+    <section class="editor-section editor-note">
+      <h2>How editing works</h2>
+      <p><strong>Move:</strong> choose Select / Move and drag an item.</p>
+      <p><strong>Reshape:</strong> select a path, then drag its round points.</p>
+      <p><strong>Add pictures:</strong> upload PNG, JPG or WebP, then click the map. Drag to move; drag the corner handle to resize.</p>
+      <p><strong>Save:</strong> draft stays in this browser. Export the JSON file to transfer or publish it.</p>
+    </section>
+  </aside>
+</main>
+<script src="../assets/map-data.js"></script>
+<script src="../assets/map.js"></script>
+<script src="../assets/map-content.js"></script>
+<script src="../assets/editor.js"></script>
+</body>
+</html>
