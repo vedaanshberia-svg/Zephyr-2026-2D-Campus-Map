@@ -4,7 +4,12 @@ import { runInNewContext } from 'node:vm';
 
 const source=readFileSync(new URL('../assets/map.js',import.meta.url),'utf8');
 const dataSource=readFileSync(new URL('../assets/map-data.js',import.meta.url),'utf8');
-const css=readFileSync(new URL('../assets/map.css',import.meta.url),'utf8');\nconst contentScript=readFileSync(new URL('../assets/map-content.js',import.meta.url),'utf8');\nconst editorScript=readFileSync(new URL('../assets/editor.js',import.meta.url),'utf8');\nconst editorCss=readFileSync(new URL('../assets/editor.css',import.meta.url),'utf8');\nconst editorHtml=readFileSync(new URL('../editor/index.html',import.meta.url),'utf8');\nconst publishedContent=JSON.parse(readFileSync(new URL('../assets/map-content.json',import.meta.url),'utf8'));
+const css=readFileSync(new URL('../assets/map.css',import.meta.url),'utf8');
+const contentScript=readFileSync(new URL('../assets/map-content.js',import.meta.url),'utf8');
+const editorScript=readFileSync(new URL('../assets/editor.js',import.meta.url),'utf8');
+const editorCss=readFileSync(new URL('../assets/editor.css',import.meta.url),'utf8');
+const editorHtml=readFileSync(new URL('../editor/index.html',import.meta.url),'utf8');
+const publishedContent=JSON.parse(readFileSync(new URL('../assets/map-content.json',import.meta.url),'utf8'));
 const htmlFiles=['../group-a/index.html','../group-b/index.html','../group-c/index.html'];
 
 function render(route){
@@ -33,7 +38,20 @@ for(const route of ['green','red','blue']){
   outputs[route]=r.svg;
 }
 assert.equal(outputs.green,outputs.red,'All three pages must share the same overhead basemap.');
-assert.equal(outputs.green,outputs.blue,'All three pages must share the same overhead basemap.');\nassert.deepEqual(publishedContent,{version:1,items:[]},'New shared map content should start empty.');\nassert.ok(editorHtml.includes('data-tool=\"path\"'),'Path drawing tool missing.');\nassert.ok(editorHtml.includes('data-tool=\"marker\"'),'Marker tool missing.');\nassert.ok(editorHtml.includes('data-tool=\"image\"'),'Picture upload tool missing.');\nassert.ok(editorHtml.includes('id=\"exportJson\"'),'Map export button missing.');\nassert.ok(contentScript.includes('window.renderZephyrMapContent'),'Shared content renderer missing.');\nassert.ok(contentScript.includes('map-content-layer'),'Shared content SVG layer missing.');\nassert.ok(editorScript.includes('createSVGPoint'),'Editor must map browser clicks to campus coordinates.');\nassert.ok(editorScript.includes('pointermove'),'Editor must support dragging items.');\nassert.ok(editorScript.includes('data-vertex-index') || editorScript.includes('vertex-index'),'Path point editing support missing.');\nassert.ok(editorScript.includes('localStorage'),'Local draft save missing.');\nassert.ok(editorScript.includes('map-content.json'),'JSON export/import support missing.');\nassert.ok(editorCss.includes('.editor-handle'),'Path and image handles must be visible.');
+assert.equal(outputs.green,outputs.blue,'All three pages must share the same overhead basemap.');
+assert.deepEqual(publishedContent,{version:1,items:[]},'New shared map content should start empty.');
+assert.ok(editorHtml.includes('data-tool=\"path\"'),'Path drawing tool missing.');
+assert.ok(editorHtml.includes('data-tool=\"marker\"'),'Marker tool missing.');
+assert.ok(editorHtml.includes('data-tool=\"image\"'),'Picture upload tool missing.');
+assert.ok(editorHtml.includes('id=\"exportJson\"'),'Map export button missing.');
+assert.ok(contentScript.includes('window.renderZephyrMapContent'),'Shared content renderer missing.');
+assert.ok(contentScript.includes('map-content-layer'),'Shared content SVG layer missing.');
+assert.ok(editorScript.includes('createSVGPoint'),'Editor must map browser clicks to campus coordinates.');
+assert.ok(editorScript.includes('pointermove'),'Editor must support dragging items.');
+assert.ok(editorScript.includes('data-vertex-index') || editorScript.includes('vertex-index'),'Path point editing support missing.');
+assert.ok(editorScript.includes('localStorage'),'Local draft save missing.');
+assert.ok(editorScript.includes('map-content.json'),'JSON export/import support missing.');
+assert.ok(editorCss.includes('.editor-handle'),'Path and image handles must be visible.');
 
 const markerTest=render('green');
 markerTest.renderPoints([{id:'check-point',label:'Test Marker',x:777,y:333,color:'#16a34a'}]);
@@ -47,7 +65,9 @@ for(const [i,path] of htmlFiles.entries()){
   assert.ok(html.includes('data-route="'+route+'"'));
   assert.ok(html.includes('../assets/map-data.js'));
   assert.ok(html.includes('../assets/map.js'));
-  assert.ok(html.indexOf('map-data.js')<html.indexOf('map.js'));\n  assert.ok(html.includes('data-content=\"../assets/map-content.json\"'));\n  assert.ok(html.includes('map-content.js'));
+  assert.ok(html.indexOf('map-data.js')<html.indexOf('map.js'));
+  assert.ok(html.includes('data-content=\"../assets/map-content.json\"'));
+  assert.ok(html.includes('map-content.js'));
   assert.ok(!html.includes('Walking path'));
 }
 
@@ -68,4 +88,6 @@ assert.ok(dataSource.includes('boundary:[[15,145],[1925,145],[1925,835],[375,835
 for(const style of ['.mime-podium','.puppet-dais','.simulation-path-pad','.registration-approach','.roof-heritage','.field-turf']){
   assert.ok(css.includes(style),'Style missing: '+style);
 }
-const landing=readFileSync(new URL('../index.html',import.meta.url),'utf8');\nassert.ok(landing.includes('href=\"editor/\"'),'Landing page must link to the visual editor.');\nconsole.log('Passed 3 static map renders plus visual editor checks: source-aligned campus layout, shared editable content layer, path drawing, draggable markers and pictures, local drafts, and JSON import/export.');
+const landing=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+assert.ok(landing.includes('href=\"editor/\"'),'Landing page must link to the visual editor.');
+console.log('Passed 3 static map renders plus visual editor checks: source-aligned campus layout, shared editable content layer, path drawing, draggable markers and pictures, local drafts, and JSON import/export.');
